@@ -1,4 +1,4 @@
-# Headless test of the deck: layout overflow per slide (first view, all revealed, all solved), reveals, every activity
+# Headless test of the deck (lesson 3 on: it waits for the fonts and runs the autofit first, like a viewer): layout overflow per slide (first view, all revealed, all solved), reveals, every activity
 # (right answer accepted, wrong answer rejected), direction of every math run, forbidden characters.
 import json, os, re, subprocess, sys, tempfile, html as hh
 H = os.path.dirname(os.path.abspath(__file__))
@@ -161,7 +161,7 @@ for m in MANI:
     if m['kind'] == 'try2': m['cases'] = cases_xy(m)
 src = open(SRC, encoding='utf8').read()
 i = src.rindex('})();\n</script>')
-out = src[:i] + 'window.__deck=window.__deck;\n' + '})();\n</script>\n<script>' + TEST.replace('__MAN__', json.dumps(MANI, ensure_ascii=False).replace('</', '<\\/')) + '</script>' + src[i + len('})();\n</script>'):]
+out = src[:i] + 'window.__deck=window.__deck;\n' + '})();\n</script>\n<script>(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){window.__autofit&&window.__autofit();\n' + TEST.replace('__MAN__', json.dumps(MANI, ensure_ascii=False).replace('</', '<\\/')) + '\n});</script>' + src[i + len('})();\n</script>'):]
 d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))
 p = os.path.join(d, 't.html'); open(p, 'w', encoding='utf8').write(out)
 r = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/p', '--window-size=1400,900', '--virtual-time-budget=60000', '--dump-dom', 'file://' + p], capture_output=True, text=True, timeout=300)

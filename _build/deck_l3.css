@@ -1,6 +1,36 @@
 /* lesson 3 on: coordinate planes and the slope-sign chips. Kept out of deck.css so lessons 1 and 2 rebuild byte-identical. */
-.plane svg.diag{max-height:330px}
 .sgn3{display:flex;gap:10px;justify-content:center;margin-top:8px}
 .sgn3 .st{background:#fff;border-radius:12px;padding:6px 16px;font-size:20px;font-weight:800;box-shadow:0 2px 0 var(--line)}
 .sgn3 .sg1{color:#e0533a}.sgn3 .sg2{color:#087469}.sgn3 .sg3{color:#4f33c9}
 .plane{width:100%;box-sizing:border-box}
+/* autofit: measuring mode shows every staged solution, fix and explanation, and keeps room for a long feedback message */
+.afit{transform-origin:top right}
+/* a compact exercise opens its staged solution in a popup, so only the big ones grow in place */
+.afm .try.big .tsol[hidden],.afm .efix[hidden]{display:block!important}.afm .try.big .solph{display:none!important}.afm .mc .w{display:block!important}.afm .try.big .tstep{display:block!important}
+.afm .fbbar{min-height:76px}.afm .try.big .fbbar{min-height:84px}
+/* planes: the enlarged-view parts stay off the slide; a click on the plane opens it full screen */
+.slide .zo{display:none}
+.plane{position:relative;cursor:zoom-in;padding-top:30px}
+.afm .el.afm-after{display:none}
+.gzb{position:absolute;top:4px;left:8px;z-index:2;font:800 16.5px/1 Heebo,sans-serif;color:#1b2d55;background:#fff3c4;border:1.5px solid #e8b20c;border-radius:99px;padding:5px 10px;cursor:zoom-in}
+.gzov{position:fixed;inset:0;z-index:9000;background:rgba(10,18,36,.86);display:none;align-items:center;justify-content:center;padding:1.6vh 1.6vw}
+.gzov.open{display:flex}
+.gz-box{background:#fff;border-radius:18px;width:100%;height:100%;display:flex;flex-direction:column;padding:12px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.gz-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.gz-t{font-size:clamp(18px,2.2vw,30px);color:#1b2d55}
+.gz-svg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gz-svg svg{width:100%;height:100%}
+.gz-bar{display:flex;align-items:center;gap:12px;margin-top:8px}
+.gz-cap{flex:1;font-size:clamp(17px,2vw,27px);font-weight:700;color:#1b2d55;line-height:1.35;min-height:2.7em}
+.gz-k{font-size:clamp(13px,1.3vw,17px);color:#5d6a86;font-weight:700;white-space:nowrap}
+.gzov button{font:800 clamp(14px,1.4vw,19px) Heebo,sans-serif;border-radius:12px;padding:8px 16px;border:2px solid #1b2d55;background:#fff;color:#1b2d55;cursor:pointer}
+.gzov .gz-next{background:#1b2d55;color:#fff}.gzov button:disabled{opacity:.35;cursor:default}
+/* the enlarged view: groups appear one step at a time; a line is drawn, a point pops */
+.gz [data-z]{opacity:0;transition:opacity .45s ease}.gz [data-z].gz-on{opacity:1}
+.gz .so{display:none}
+.gz line[pathLength]{stroke-dasharray:1 1}
+.gz circle{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.3);transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.gz .gz-on circle{transform:scale(1)}
+@media print{.gzb{display:none}}
+/* graph slides: the question and the graph take the wider column, the steps the narrower one */
+.qg.gw{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.gz text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}

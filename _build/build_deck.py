@@ -22,7 +22,8 @@ def render(s, total):
                 f'<div class="pd-cols"><div class="pd-box"><b>מה נעשה בחלק הזה</b><ul>{"".join("<li>" + TX(x) + "</li>" for x in s["learn"])}</ul></div></div></div></section>')
     goal = f'<span class="goal"><b>המטרה:</b> {TX(s["goal"])}</span>' if s.get('goal') else ''
     kick = f'<div class="kick"><span>{TX(s["kick"])}</span>{goal}</div>' if s.get('kick') else ''
-    return f'<section class="slide {s["cls"]}" id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}">{kick}<h2>{TX(s["h"])}</h2>{s["body"]}</section>'
+    body_ = f'<div class="afit">{s["body"]}</div>' if LESSON >= 3 else s['body']   # lesson 3 on: autofit (fit_l3.js)
+    return f'<section class="slide {s["cls"]}" id="{s["id"]}" data-title="{re.sub("<[^>]+>", "", s["title"])}">{kick}<h2>{TX(s["h"])}</h2>{body_}</section>'
 
 
 body = '\n'.join(render(s, TOTAL) for s in SL)
@@ -50,7 +51,7 @@ fonts, base, tail = R('shell/fonts.css'), R('shell/base.css'), R('shell/tail.htm
 _used = set(re.findall(r'data-t="(\w+)"', slides_html))
 assert _used <= set(G), _used - set(G)
 gj = json.dumps({k: {f: (TX(v) if f != 'en' else v) for f, v in g.items()} for k, g in G.items()}, ensure_ascii=False)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('act.js') + (('\n' + R('act_l2.js')) if LESSON >= 2 else '')
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('act.js') + (('\n' + R('act_l2.js')) if LESSON >= 2 else '') + (('\n' + R('gzoom_l3.js') + '\n' + R('fit_l3.js')) if LESSON >= 3 else '')
 title = f'{COURSE} | מפגש {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + (R('deck_l2.css') if LESSON >= 2 else '') + (R('deck_l3.css') if LESSON >= 3 else '') + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
