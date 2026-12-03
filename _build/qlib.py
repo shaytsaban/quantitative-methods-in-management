@@ -260,3 +260,81 @@ def solution_of(expr, a):
     for part in strip(expr).split(';'):
         step_check(part, None, sol)
     return sol
+
+
+# ---------------------------------------------------------------- the board map (meeting 3 on)
+
+
+def TMAP(cols, rows, notes=(), labels=None, lab_after=1, n0=0, hl=None, arrows=None, ns=None):
+    """Shay's board, as a grid: the template in words on top, and under it, arrow by arrow, the numbers of the question,
+    then the same line with every factor as a decimal. Every column keeps its colour from row to row, so each number can be
+    traced back to its place in the template (and, with HL, to the question).
+    cols: a colour key per column, g b p o t ('' = an operator column). rows: lists of plain-math cells ('' = empty).
+    notes: one short Hebrew note per row, at the right. labels: a Hebrew label per column, under row lab_after.
+    n0: the click of row 0 (row k at n0 + k); 0 shows everything (summary PDF, booklet, staged solutions).
+    hl: {row: (c0, c1)} a green band over the columns c0..c1 of that row (the factors that are multiplied together).
+    ns: the click of every row, instead of n0 (0 = shown from the start). Row 0 is the template: its cells are chips."""
+    nc, hl = len(cols), hl or {}
+    for r in rows: assert len(r) == nc, ('a row of the board map has the wrong length', r)
+    out, gr = [], 1
+
+    def cell(k, cls, html, r, c, rtl=False):
+        k = ns[k] if ns else (n0 + k if n0 else 0)
+        st = f' st" data-n="{k * 10}' if k else ''
+        d = ' dir="rtl"' if rtl else ''
+        out.append(f'<div class="{cls}{st}"{d} style="grid-row:{r};grid-column:{c}">{html}</div>')
+    for r, row in enumerate(rows):
+        if r:
+            for c in range(nc):
+                a = arrows[r][c] if arrows else (cols[c] and row[c] and rows[r - 1][c] and row[c] != rows[r - 1][c])
+                if a: cell(r, f'ta k-{cols[c] or "n"}', '↓', gr, c + 1)
+            gr += 1
+        b0, b1 = hl.get(r, (-1, -1))
+        for c, x in enumerate(row):
+            if x == '': continue
+            band = (' hlb' + (' hlL' if c == b0 else '') + (' hlR' if c == b1 else '')) if b0 <= c <= b1 else ''
+            cls = (f'tc k-{cols[c]}' if cols[c] else 'tc tmo') + (' tw' if r == 0 and cols[c] else '') + band
+            cell(r, cls, PM(x), gr, c + 1)
+        if notes and r < len(notes) and notes[r]: cell(r, 'tnote', TX(notes[r]), gr, nc + 1, True)
+        gr += 1
+        if labels and r == lab_after:
+            for c, lab in enumerate(labels):
+                if lab: cell(r, f'tml k-{cols[c] or "n"}', TX(lab), gr, c + 1, True)
+            gr += 1
+    return f'<div class="tmap" dir="ltr" style="grid-template-columns:repeat({nc},auto) auto">{"".join(out)}</div>'
+
+
+def HL(k, text):
+    """A number in the question, coloured like its place in the board map."""
+    return f'<span class="hl hl-{k}">{text}</span>'
+
+
+def _dec(v):
+    v = round(v, 6)
+    return str(int(v)) if v == int(v) else repr(v)
+
+
+def _nm2(v):
+    return str(int(v)) if v == int(v) else repr(v)
+
+
+def pct_rows(base, changes, final, lab=('המחיר המקורי', 'המחיר החדש'), words=('מחיר מקורי', 'מחיר חדש')):
+    """The percentages template of the board, as TMAP arguments: מחיר מקורי · (1 ± p/100) [· (1 ± p₂/100)] = מחיר חדש, the
+    numbers of the question under it, and every factor as a decimal under them. changes: [('+', 30), ('-', 20)].
+    Returns cols, rows, labels (under the numbers row) and the green band over the factors of the decimals row."""
+    k = len(changes)
+    cols, r0, r1, r2, lb = ['g'], [f'"{words[0]}"'], [base], [base], [lab[0]]
+    for i, (sg, p) in enumerate(changes):
+        sub = '' if k == 1 else '₁₂₃'[i]
+        cols += ['', 'bp'[i % 2]]
+        r0 += ['·', f'(1 ± {{f|p{sub}|100}})']
+        r1 += ['·', f'(1 {sg} {{f|{_nm2(p)}|100}})']
+        r2 += ['·', _dec(1 + (p if sg == '+' else -p) / 100)]
+        lb += ['', f'{"עלייה" if sg == "+" else "ירידה"} של {_nm2(p)}%']
+    cols += ['', 'o']; r0 += ['=', f'"{words[1]}"']; r1 += ['=', final]; r2 += ['=', final]; lb += ['', lab[1]]
+    return cols, [r0, r1, r2], lb, {2: (2, 2 * k)}
+
+
+def fn_rows(words, syms, cols=('o', '', 'g', '', 'b', '', 'p')):
+    """A function from a story, as TMAP arguments: the sentence in words, and the symbols (or numbers) under every word."""
+    return list(cols), [[f'"{w}"' if w not in '=+-·' else w for w in words], syms]

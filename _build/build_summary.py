@@ -67,6 +67,7 @@ li.ebad{color:#b3261e}li.ebad .m{text-decoration:line-through}.efix{background:#
 
 .goal{color:#087469;font-size:10.8pt;margin:-.4mm 0 1mm}
 '''
+if LESSON >= 3: CSS += TMAP_CSS   # the board map (meeting 3 on)
 parts = {}
 for s in SL:
     if s['id'] in SKIP: continue

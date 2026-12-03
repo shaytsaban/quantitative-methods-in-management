@@ -215,8 +215,10 @@ def _trydata(a, form, terms, out, nb, traps):
 
 
 def _trysol(a, steps, sol=None):
-    rows = [_line(x, a, sol) for x in steps]
-    h = ''.join(f'<div class="tstep{" fin" if i == len(rows) - 1 else ""}"><div class="wn">{TX(note)}</div>{_EQ(m) if m else ""}</div>' for i, (m, note) in enumerate(rows))
+    rows = [_line(x[:2], a, sol) for x in steps]
+    ext = [x[2] if len(x) > 2 else '' for x in steps]   # optional html under a stage (meeting 3 on: the board map)
+    h = ''.join(f'<div class="tstep{" fin" if i == len(rows) - 1 else ""}"><div class="wn">{TX(note)}</div>{_EQ(m) if m else ""}{ext[i]}</div>' for i, (m, note) in enumerate(rows))
+    if any(ext): rows = [(m, note, ext[i]) for i, (m, note) in enumerate(rows)]
     return rows, h
 
 
@@ -251,7 +253,7 @@ def TRY(qid, q, a, hints=(), steps=(), form=None, terms=None, out=None, nb=None,
     _qe = re.findall(r'\$([^$]*)\$', q)
     MAN.append(dict(kind='try', id=qid, a=strip(a), form=_form(a, form), expr=(strip(_qe[-1]) if _qe else ''), traps=[[strip(x), TX(m)] for x, m in traps], nsteps=len(steps), nhints=len(hints), out=strip(out) if out else ''))
     if MODE == 'pdf':
-        li = ' '.join(f'{TX(note)} {_MI(m)}.' for m, note in rows)
+        li = ' '.join(f'{TX(r[1])} {_MI(r[0])}.' + (r[2] if len(r) > 2 else '') for r in rows)
         return f'<div class="tryp"><p><b>{num + ". " if num else ""}</b>{TX(q)}</p><p class="tsl"><b>פתרון:</b> {li}</p><p><b>תשובה:</b> {MI(a)}</p></div>'
     NACT[0] += 1
     hh = ''.join(f'<div>{TX(x)}</div>' for x in hints)
@@ -282,7 +284,7 @@ def TRYBIG(sid, tag, title, stem, a, hints=(), steps=(), expr=None, form=None, t
     vs = vars_ or ''.join(sorted(set(letters) | set(re.findall(r'[a-z]', strip(expr or ''))))) or 'x'
     MAN.append(dict(kind='try', id=sid + '-t', a=strip(a), form=_form(a, form), expr=strip(expr or ''), traps=[[strip(x), TX(m)] for x, m in traps], nsteps=len(steps) + (1 if tip else 0), nhints=len(hints), out=strip(out) if out else ''))
     if MODE == 'pdf':
-        li = ''.join(f'<li>{TX(note)} {_MI(m)}</li>' for m, note in rows)
+        li = ''.join(f'<li>{TX(r[1])} {_MI(r[0])}' + (r[2] if len(r) > 2 else '') + '</li>' for r in rows)
         S(sid, title, title, f'<div class="qstem">{stem_html}</div>{extra}<ol class="steps">{li}</ol><div class="band ans"><b>תשובה:</b> {MI(a)}</div>' + (BAND('tip', tip) if tip else ''))
         return
     NACT[0] += 1
@@ -463,7 +465,7 @@ def TRYXY(qid, q, ans, hints=(), steps=(), w='', num=None, expr=None, show=True)
     MAN.append(dict(kind='try2', id=qid, a={k: strip(v) for k, v in ans.items()}, nsteps=len(steps), nhints=len(hints)))
     show = ''.join(f'<span class="sysl">{MI(e)}</span>' for e in (expr or '').split(';')) if expr and show else ''
     if MODE == 'pdf':
-        li = ' '.join(f'{TX(note)} {_MI(m)}.' for m, note in rows if m or note)
+        li = ' '.join(f'{TX(r[1])} {_MI(r[0])}.' + (r[2] if len(r) > 2 else '') for r in rows if r[0] or r[1])
         return f'<div class="tryp"><p><b>{num + ". " if num else ""}</b>{TX(q)}</p>{f"<div class=sys>{show}</div>" if show else ""}<p class="tsl"><b>פתרון:</b> {li}</p><p><b>תשובה:</b> ' + MI('(' + ', '.join(ans) + ') = (' + ', '.join(ans.values()) + ')') + '</p></div>'
     NACT[0] += 1
     hh = ''.join(f'<div>{TX(x)}</div>' for x in hints)

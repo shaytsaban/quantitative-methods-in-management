@@ -142,7 +142,51 @@
    ],
    [
     "484",
-    "לא מוסיפים <span class=\"n\">10%</span> ל-<span class=\"n\">440</span>. כותבים משוואה: <span class=\"m\" dir=\"ltr\">0.88<i>x</i> = 440</span>."
+    "לא מוסיפים <span class=\"n\">10%</span> ל-<span class=\"n\">440</span>. כותבים משוואה: <span class=\"m\" dir=\"ltr\"><i>x</i>·0.88 = 440</span>."
+   ]
+  ],
+  "nsteps": 5,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "pc-cuc-t",
+  "a": "8.88",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "8.87",
+    "קרוב מאוד. <span class=\"m\" dir=\"ltr\">15/1.69 = 8.8757</span>: הספרה השלישית אחרי הנקודה היא <span class=\"n\">5</span>, ולכן מעגלים למעלה, ל-<span class=\"n\">8.88</span>."
+   ],
+   [
+    "8.875",
+    "נכון עד כאן. עגלו לשתי ספרות אחרי הנקודה: <span class=\"n\">8.88</span>."
+   ],
+   [
+    "8.876",
+    "נכון עד כאן. עגלו לשתי ספרות אחרי הנקודה: <span class=\"n\">8.88</span>."
+   ],
+   [
+    "8.8757",
+    "נכון עד כאן. עגלו לשתי ספרות אחרי הנקודה: <span class=\"n\">8.88</span>."
+   ],
+   [
+    "15/1.69",
+    "זה הערך המדויק. חשבו אותו, ועגלו לאגורות: <span class=\"n\">8.88</span>."
+   ],
+   [
+    "9.375",
+    "לא מחברים אחוזים: שתי עליות של <span class=\"n\">30%</span> הן מקדם <span class=\"m\" dir=\"ltr\">1.3·1.3 = 1.69</span>, ולא <span class=\"n\">1.6</span>."
+   ],
+   [
+    "25.35",
+    "זה המחיר בעוד חודשיים: <span class=\"m\" dir=\"ltr\">15·1.69</span>. כאן המחיר של היום ידוע, ומחפשים את המחיר שלפניו: משוואה."
+   ],
+   [
+    "7.35",
+    "לא מורידים <span class=\"n\">30%</span> מ-<span class=\"n\">15</span>: ה-<span class=\"n\">30%</span> נלקחו מהמחיר הקודם, הקטן יותר. כותבים משוואה: <span class=\"m\" dir=\"ltr\"><i>x</i>·1.69 = 15</span>."
    ]
   ],
   "nsteps": 6,
@@ -175,51 +219,48 @@
     "זה <span class=\"m\" dir=\"ltr\"><i>f</i>(13)</span>. כאן הערך <span class=\"n\">13</span> ידוע, ומחפשים את <span class=\"m\" dir=\"ltr\"><i>x</i></span>: משוואה."
    ]
   ],
-  "nsteps": 4,
-  "nhints": 1,
-  "out": ""
- },
- {
-  "kind": "sorter",
-  "id": "f-is-w",
-  "rows": [
-   "פונקציה",
-   "לא פונקציה",
-   "פונקציה",
-   "פונקציה",
-   "לא פונקציה"
-  ]
- },
- {
-  "kind": "try",
-  "id": "t-d1",
-  "a": "-4",
-  "form": "num",
-  "expr": "((5)/(x+4))",
-  "traps": [
-   [
-    "4",
-    "הציבו <span class=\"n\">4</span>: המכנה יוצא <span class=\"n\">8</span>, ולא <span class=\"n\">0</span>. משווים את המכנה לאפס: <span class=\"m\" dir=\"ltr\"><i>x</i> + 4 = 0</span>."
-   ]
-  ],
-  "nsteps": 2,
-  "nhints": 1,
+  "nsteps": 5,
+  "nhints": 2,
   "out": ""
  },
  {
   "kind": "try",
-  "id": "t-d2",
-  "a": "3",
+  "id": "tx-a1-t",
+  "a": "280",
   "form": "num",
-  "expr": "((1)/(2x-6))",
+  "expr": "",
   "traps": [
    [
-    "6",
-    "מ-<span class=\"m\" dir=\"ltr\">2<i>x</i> = 6</span> נשאר לחלק ב-<span class=\"n\">2</span>."
+    "70",
+    "זו ההנחה בש״ח. המחיר החדש: <span class=\"m\" dir=\"ltr\">350 − 70</span>."
    ],
    [
-    "-3",
-    "כש-<span class=\"m\" dir=\"ltr\">−6</span> עובר אגף הוא הופך ל-<span class=\"m\" dir=\"ltr\">+6</span>: <span class=\"m\" dir=\"ltr\">2<i>x</i> = 6</span>."
+    "330",
+    "הירידה היא <span class=\"n\">20%</span> מ-<span class=\"n\">350</span>, כלומר <span class=\"n\">70</span> ש״ח, ולא <span class=\"n\">20</span> ש״ח."
+   ],
+   [
+    "420",
+    "בירידה המקדם הוא <span class=\"m\" dir=\"ltr\">1 − 0.2 = 0.8</span>, ולא <span class=\"n\">1.2</span>."
+   ]
+  ],
+  "nsteps": 5,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xa1",
+  "a": "9540",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "9006",
+    "עלייה של <span class=\"n\">6%</span> מ-<span class=\"n\">9,000</span> היא <span class=\"n\">540</span> ש״ח, ולא <span class=\"n\">6</span>."
+   ],
+   [
+    "540",
+    "זו העלייה. המשכורת החדשה: <span class=\"m\" dir=\"ltr\">9000 + 540</span>."
    ]
   ],
   "nsteps": 3,
@@ -227,103 +268,128 @@
   "out": ""
  },
  {
-  "kind": "mc",
-  "id": "f-rmc-q",
-  "right": "y ≥ 3",
-  "n": 4
- },
- {
-  "kind": "cells",
-  "id": "f-mb",
-  "ans": [
-   "3",
-   "1",
-   "-2",
-   "5",
-   "1",
-   "-7",
-   "-3",
-   "6",
-   "0",
-   "6",
-   "0.5",
-   "0"
-  ]
- },
- {
-  "kind": "try2",
-  "id": "t-l1",
-  "a": {
-   "m": "2",
-   "n": "3"
-  },
-  "nsteps": 4,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-l2",
-  "a": {
-   "m": "-3",
-   "n": "11"
-  },
-  "nsteps": 5,
-  "nhints": 2
- },
- {
-  "kind": "sorter",
-  "id": "l-sort-w",
-  "rows": [
-   "מקבילים",
-   "מאונכים",
-   "אף אחד מהשניים",
-   "מאונכים",
-   "מקבילים"
-  ]
- },
- {
-  "kind": "try2",
-  "id": "t-l3",
-  "a": {
-   "m": "3",
-   "n": "1"
-  },
-  "nsteps": 4,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-l4",
-  "a": {
-   "m": "-1/2",
-   "n": "3"
-  },
-  "nsteps": 5,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-i1",
-  "a": {
-   "x": "2",
-   "y": "3"
-  },
-  "nsteps": 6,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-i2",
-  "a": {
-   "x": "2",
-   "y": "4"
-  },
-  "nsteps": 6,
-  "nhints": 2
+  "kind": "try",
+  "id": "t-xa2",
+  "a": "1150",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "100",
+    "זו ההנחה בש״ח. המחיר החדש: <span class=\"m\" dir=\"ltr\">1250 − 100</span>."
+   ],
+   [
+    "1242",
+    "הירידה היא <span class=\"n\">8%</span> מ-<span class=\"n\">1,250</span>, כלומר <span class=\"n\">100</span> ש״ח, ולא <span class=\"n\">8</span>."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 1,
+  "out": ""
  },
  {
   "kind": "try",
-  "id": "x-1-t",
+  "id": "t-xa3",
+  "a": "92",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "12",
+    "זו העלייה בש״ח. המחיר החדש: <span class=\"m\" dir=\"ltr\">80 + 12</span>."
+   ],
+   [
+    "95",
+    "<span class=\"n\">15%</span> מ-<span class=\"n\">80</span> הם <span class=\"n\">12</span> ש״ח, ולא <span class=\"n\">15</span>."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xa4",
+  "a": "48",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "16",
+    "זו ההנחה בש״ח. המחיר במבצע: <span class=\"m\" dir=\"ltr\">64 − 16</span>."
+   ],
+   [
+    "39",
+    "<span class=\"n\">25%</span> מ-<span class=\"n\">64</span> הם <span class=\"n\">16</span> ש״ח, ולא <span class=\"n\">25</span>."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-b1-t",
+  "a": "2200",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "2250",
+    "לא מחברים אחוזים (<span class=\"m\" dir=\"ltr\">+10 − 20 = −10</span>). הירידה של <span class=\"n\">20%</span> נלקחת מ-<span class=\"n\">2,750</span>."
+   ],
+   [
+    "2750",
+    "זה המחיר אחרי החודש הראשון בלבד."
+   ],
+   [
+    "2000",
+    "זו ירידה של <span class=\"n\">20%</span> מ-<span class=\"n\">2,500</span>. לפני הירידה היתה עלייה של <span class=\"n\">10%</span>."
+   ]
+  ],
+  "nsteps": 6,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xb1",
+  "a": "2205",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "2200",
+    "לא מחברים אחוזים: הריבית בשנה השנייה נלקחת מ-<span class=\"n\">2,100</span>, ולא מ-<span class=\"n\">2,000</span>."
+   ],
+   [
+    "2100",
+    "זה הסכום אחרי שנה אחת בלבד."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xb2",
+  "a": "750",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "800",
+    "ירידה ועלייה באותו אחוז לא מתבטלות: <span class=\"m\" dir=\"ltr\">0.75·1.25 = 0.9375</span>, ולא <span class=\"n\">1</span>."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-b3-t",
   "a": "8736",
   "form": "num",
   "expr": "",
@@ -337,29 +403,396 @@
     "זו המשכורת אחרי ההעלאה הראשונה בלבד."
    ]
   ],
+  "nsteps": 5,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-c1-t",
+  "a": "15",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "13.04",
+    "חילקתם במספר החדש. מחלקים במספר הקודם, <span class=\"n\">400</span>."
+   ],
+   [
+    "60",
+    "זה השינוי במספר המנויים. השאלה שואלת באחוזים."
+   ],
+   [
+    "0.15",
+    "זה השינוי כמספר עשרוני. כפלו ב-<span class=\"n\">100</span>."
+   ]
+  ],
   "nsteps": 6,
   "nhints": 2,
   "out": ""
  },
  {
-  "kind": "try2",
-  "id": "t-x2",
-  "a": {
-   "x": "10",
-   "y": "1000"
-  },
-  "nsteps": 7,
-  "nhints": 2
+  "kind": "try",
+  "id": "t-xc1",
+  "a": "-15",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "15",
+    "המחיר ירד, ולכן השינוי שלילי: <span class=\"m\" dir=\"ltr\">−15</span>."
+   ],
+   [
+    "-12",
+    "זה השינוי בש״ח. השאלה שואלת באחוזים."
+   ],
+   [
+    "17.65",
+    "חילקתם במחיר החדש. מחלקים במחיר הקודם, <span class=\"n\">80</span>."
+   ]
+  ],
+  "nsteps": 4,
+  "nhints": 1,
+  "out": ""
  },
  {
-  "kind": "try2",
-  "id": "t-x3",
-  "a": {
-   "m": "1",
-   "n": "40"
-  },
+  "kind": "try",
+  "id": "t-xc2",
+  "a": "44",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "40",
+    "לא מחברים אחוזים: העלייה השנייה נלקחת מ-<span class=\"n\">120</span>, ולא מ-<span class=\"n\">100</span>."
+   ],
+   [
+    "1.44",
+    "זה המקדם. מחסירים <span class=\"n\">1</span> וכופלים ב-<span class=\"n\">100</span>."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-d1-t",
+  "a": "600",
+  "form": "num",
+  "expr": "1.15x=690",
+  "traps": [
+   [
+    "586.5",
+    "לא מורידים <span class=\"n\">15%</span> מ-<span class=\"n\">690</span>: ה-<span class=\"n\">15%</span> נלקחו מהמחיר שלפני ההתייקרות. כותבים משוואה."
+   ],
+   [
+    "793.5",
+    "כאן המחיר אחרי ההתייקרות ידוע: מחלקים ב-<span class=\"n\">1.15</span>, ולא כופלים."
+   ]
+  ],
   "nsteps": 5,
-  "nhints": 2
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xd1",
+  "a": "300",
+  "form": "num",
+  "expr": "x*0.7=210",
+  "traps": [
+   [
+    "273",
+    "לא מוסיפים <span class=\"n\">30%</span> ל-<span class=\"n\">210</span>: ה-<span class=\"n\">30%</span> נלקחו מהמחיר המקורי. כותבים משוואה."
+   ],
+   [
+    "147",
+    "כאן מחלקים במקדם, ולא כופלים."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xd2",
+  "a": "10000",
+  "form": "num",
+  "expr": "x*1.04=10400",
+  "traps": [
+   [
+    "9984",
+    "לא מורידים <span class=\"n\">4%</span> מ-<span class=\"n\">10,400</span>. כותבים משוואה: <span class=\"m\" dir=\"ltr\"><i>x</i>·1.04 = 10400</span>."
+   ],
+   [
+    "10816",
+    "כאן מחלקים במקדם, ולא כופלים."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-e1-t",
+  "a": "500",
+  "form": "num",
+  "expr": "0.72x=360",
+  "traps": [
+   [
+    "514.29",
+    "לא מחברים אחוזים: שתי הירידות הן מקדם <span class=\"m\" dir=\"ltr\">0.9·0.8 = 0.72</span>, ולא <span class=\"n\">0.7</span>."
+   ],
+   [
+    "259.2",
+    "כאן המחיר בסוף ידוע: מחלקים במקדמים, ולא כופלים."
+   ]
+  ],
+  "nsteps": 5,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-e2-t",
+  "a": "400",
+  "form": "num",
+  "expr": "0.75x=300",
+  "traps": [
+   [
+    "352.94",
+    "לא מחברים אחוזים (<span class=\"m\" dir=\"ltr\">25 − 40 = −15</span>): המקדם הכולל הוא <span class=\"m\" dir=\"ltr\">1.25·0.6 = 0.75</span>."
+   ],
+   [
+    "225",
+    "כאן המחיר בסוף ידוע: מחלקים במקדמים, ולא כופלים."
+   ]
+  ],
+  "nsteps": 5,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-f1-t",
+  "a": "220",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "100",
+    "זו רק העלות של הקילומטרים. מוסיפים את <span class=\"n\">120</span> השקלים הקבועים."
+   ],
+   [
+    "320",
+    "כל ק״מ עולה <span class=\"n\">0.5</span> ש״ח: <span class=\"m\" dir=\"ltr\">0.5·200 = 100</span>, ולא <span class=\"n\">200</span>."
+   ]
+  ],
+  "nsteps": 4,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-f2-t",
+  "a": "6",
+  "form": "num",
+  "expr": "150+80x=630",
+  "traps": [
+   [
+    "7.875",
+    "קודם מורידים את <span class=\"n\">150</span> השקלים של ההרשמה, ורק אז מחלקים ב-<span class=\"n\">80</span>."
+   ],
+   [
+    "50550",
+    "זה <span class=\"m\" dir=\"ltr\"><i>f</i>(630)</span>. כאן התשלום ידוע, ומחפשים את <span class=\"m\" dir=\"ltr\"><i>x</i></span>."
+   ]
+  ],
+  "nsteps": 7,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "cells",
+  "id": "f-xg",
+  "ans": [
+   "5",
+   "-1",
+   "7",
+   "13",
+   "0"
+  ]
+ },
+ {
+  "kind": "try",
+  "id": "t-xg1",
+  "a": "10",
+  "form": "num",
+  "expr": "f(-2)",
+  "traps": [
+   [
+    "-2",
+    "מינוס כפול מינוס: <span class=\"m\" dir=\"ltr\">−3·(−2) = +6</span>."
+   ],
+   [
+    "2",
+    "<span class=\"m\" dir=\"ltr\">(−2)<sup>2</sup> = (−2)·(−2) = +4</span>."
+   ],
+   [
+    "-10",
+    "שתי טעויות סימן: <span class=\"m\" dir=\"ltr\">(−2)<sup>2</sup> = 4</span>, ו-<span class=\"m\" dir=\"ltr\">−3·(−2) = +6</span>."
+   ]
+  ],
+  "nsteps": 3,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xg2",
+  "a": "17",
+  "form": "num",
+  "expr": "g(3)",
+  "traps": [
+   [
+    "35",
+    "קודם חזקה ורק אחר כך כפל: <span class=\"m\" dir=\"ltr\">2·9 = 18</span>, ולא <span class=\"m\" dir=\"ltr\">(2·3)<sup>2</sup> = 36</span>."
+   ]
+  ],
+  "nsteps": 4,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-h1-t",
+  "a": "6",
+  "form": "num",
+  "expr": "10+4x=34",
+  "traps": [
+   [
+    "8.5",
+    "קודם מורידים את <span class=\"n\">10</span> השקלים הקבועים, ורק אז מחלקים ב-<span class=\"n\">4</span>."
+   ],
+   [
+    "146",
+    "זה <span class=\"m\" dir=\"ltr\"><i>f</i>(34)</span>. כאן המחיר ידוע, ומחפשים את המרחק."
+   ]
+  ],
+  "nsteps": 6,
+  "nhints": 2,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xh1",
+  "a": "8",
+  "form": "num",
+  "expr": "2x-7=9",
+  "traps": [
+   [
+    "1",
+    "כש-<span class=\"m\" dir=\"ltr\">−7</span> עובר אגף הוא הופך ל-<span class=\"m\" dir=\"ltr\">+7</span>: <span class=\"m\" dir=\"ltr\">2<i>x</i> = 16</span>."
+   ],
+   [
+    "11",
+    "זה <span class=\"m\" dir=\"ltr\"><i>f</i>(9)</span>. כאן הערך <span class=\"n\">9</span> ידוע, ומחפשים את <span class=\"m\" dir=\"ltr\"><i>x</i></span>."
+   ]
+  ],
+  "nsteps": 5,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xh2",
+  "a": "4",
+  "form": "num",
+  "expr": "12-3x=0",
+  "traps": [
+   [
+    "-4",
+    "בדקו את הסימן: <span class=\"m\" dir=\"ltr\">12 = 3<i>x</i></span>, ולכן <span class=\"m\" dir=\"ltr\"><i>x</i> = 4</span>."
+   ],
+   [
+    "12",
+    "זה <span class=\"m\" dir=\"ltr\"><i>g</i>(0)</span>. כאן הערך <span class=\"n\">0</span> ידוע, ומחפשים את <span class=\"m\" dir=\"ltr\"><i>x</i></span>."
+   ]
+  ],
+  "nsteps": 4,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xh3",
+  "a": "10",
+  "form": "num",
+  "expr": "0.5x+3=8",
+  "traps": [
+   [
+    "2.5",
+    "מחלקים ב-<span class=\"n\">0.5</span>, ולא כופלים: <span class=\"m\" dir=\"ltr\">5/0.5 = 10</span>."
+   ],
+   [
+    "7",
+    "זה <span class=\"m\" dir=\"ltr\"><i>h</i>(8)</span>. כאן הערך <span class=\"n\">8</span> ידוע, ומחפשים את <span class=\"m\" dir=\"ltr\"><i>x</i></span>."
+   ]
+  ],
+  "nsteps": 4,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "t-xh4",
+  "a": "-2",
+  "form": "num",
+  "expr": "4x+1=-7",
+  "traps": [
+   [
+    "-1.5",
+    "כש-<span class=\"n\">1</span> עובר אגף הוא הופך ל-<span class=\"m\" dir=\"ltr\">−1</span>: <span class=\"m\" dir=\"ltr\">−7 − 1 = −8</span>."
+   ],
+   [
+    "2",
+    "<span class=\"m\" dir=\"ltr\">−8/4 = −2</span>: הסימן נשאר."
+   ],
+   [
+    "-27",
+    "זה <span class=\"m\" dir=\"ltr\"><i>f</i>(−7)</span>. כאן הערך ידוע, ומחפשים את <span class=\"m\" dir=\"ltr\"><i>x</i></span>."
+   ]
+  ],
+  "nsteps": 4,
+  "nhints": 1,
+  "out": ""
+ },
+ {
+  "kind": "try",
+  "id": "tx-i1-t",
+  "a": "37.5",
+  "form": "num",
+  "expr": "",
+  "traps": [
+   [
+    "30",
+    "זה המחיר ביום. בלילה מוסיפים <span class=\"n\">25%</span>."
+   ],
+   [
+    "7.5",
+    "זו רק התוספת. המחיר בלילה: <span class=\"m\" dir=\"ltr\">30 + 7.5</span>."
+   ],
+   [
+    "35",
+    "<span class=\"n\">25%</span> מ-<span class=\"n\">30</span> הם <span class=\"n\">7.5</span> ש״ח, ולא <span class=\"n\">5</span>."
+   ]
+  ],
+  "nsteps": 4,
+  "nhints": 2,
+  "out": ""
  },
  {
   "kind": "err",
@@ -560,20 +993,20 @@
  {
   "kind": "try",
   "id": "t-hf3",
-  "a": "4",
+  "a": "0",
   "form": "num",
-  "expr": "((x+1)/(x-4))",
+  "expr": "f(-6)",
   "traps": [
    [
-    "-1",
-    "זה המספר שמאפס את המונה. אסור לאפס את המכנה: <span class=\"m\" dir=\"ltr\"><i>x</i> − 4 = 0</span>."
+    "6",
+    "חצי של <span class=\"m\" dir=\"ltr\">−6</span> הוא <span class=\"m\" dir=\"ltr\">−3</span>, ולא <span class=\"n\">3</span>: <span class=\"m\" dir=\"ltr\">−3 + 3 = 0</span>."
    ],
    [
-    "-4",
-    "כש-<span class=\"m\" dir=\"ltr\">−4</span> עובר אגף הוא הופך ל-<span class=\"m\" dir=\"ltr\">+4</span>."
+    "-6",
+    "קודם חילוק ורק אחר כך חיבור: <span class=\"m\" dir=\"ltr\">−6/2 = −3</span>."
    ]
   ],
-  "nsteps": 2,
+  "nsteps": 3,
   "nhints": 1,
   "out": ""
  },
@@ -596,167 +1029,5 @@
   "nsteps": 4,
   "nhints": 1,
   "out": ""
- },
- {
-  "kind": "err",
-  "id": "hx-l-w",
-  "bad": 1,
-  "n": 5
- },
- {
-  "kind": "try2",
-  "id": "t-hl1",
-  "a": {
-   "m": "3",
-   "n": "-5"
-  },
-  "nsteps": 5,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-hl2",
-  "a": {
-   "m": "-3",
-   "n": "3"
-  },
-  "nsteps": 5,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-hl3",
-  "a": {
-   "m": "0.5",
-   "n": "0"
-  },
-  "nsteps": 4,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-hl4",
-  "a": {
-   "m": "20",
-   "n": "500"
-  },
-  "nsteps": 5,
-  "nhints": 2
- },
- {
-  "kind": "try",
-  "id": "t-ha1",
-  "a": "4",
-  "form": "num",
-  "expr": "x",
-  "traps": [
-   [
-    "-12",
-    "זה החיתוך עם ציר <span class=\"m\" dir=\"ltr\"><i>y</i></span>, כש-<span class=\"m\" dir=\"ltr\"><i>x</i> = 0</span>. על ציר <span class=\"m\" dir=\"ltr\"><i>x</i></span>: <span class=\"m\" dir=\"ltr\"><i>y</i> = 0</span>."
-   ],
-   [
-    "-4",
-    "כש-<span class=\"m\" dir=\"ltr\">−12</span> עובר אגף הוא הופך ל-<span class=\"m\" dir=\"ltr\">+12</span>: <span class=\"m\" dir=\"ltr\">12 = 3<i>x</i></span>."
-   ]
-  ],
-  "nsteps": 4,
-  "nhints": 1,
-  "out": ""
- },
- {
-  "kind": "try2",
-  "id": "t-ha2",
-  "a": {
-   "x": "4",
-   "y": "8"
-  },
-  "nsteps": 4,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-pp1",
-  "a": {
-   "m": "-2",
-   "n": "5"
-  },
-  "nsteps": 4,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-pp2",
-  "a": {
-   "m": "1/3",
-   "n": "3"
-  },
-  "nsteps": 5,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-pp3",
-  "a": {
-   "m": "-2",
-   "n": "7"
-  },
-  "nsteps": 5,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-pp4",
-  "a": {
-   "m": "2",
-   "n": "6"
-  },
-  "nsteps": 4,
-  "nhints": 2
- },
- {
-  "kind": "err",
-  "id": "hx-i-w",
-  "bad": 1,
-  "n": 5
- },
- {
-  "kind": "try2",
-  "id": "t-hi1",
-  "a": {
-   "x": "2",
-   "y": "5"
-  },
-  "nsteps": 6,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-hi2",
-  "a": {
-   "x": "4",
-   "y": "3"
-  },
-  "nsteps": 6,
-  "nhints": 2
- },
- {
-  "kind": "try2",
-  "id": "t-hi3",
-  "a": {
-   "x": "2",
-   "y": "4"
-  },
-  "nsteps": 5,
-  "nhints": 1
- },
- {
-  "kind": "try2",
-  "id": "t-hw1",
-  "a": {
-   "x": "5",
-   "y": "200"
-  },
-  "nsteps": 7,
-  "nhints": 2
  }
 ]

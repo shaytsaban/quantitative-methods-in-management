@@ -10,11 +10,11 @@ for eid, t, q, expr, ans, steps in EX:
     sol = solution_of(expr.lstrip('~'), ans)
     if sol is None: assert t == 1 or not re.search('[a-z]', strip(expr)) or same(expr.lstrip('~'), ans), eid   # substitution questions change the value
     else: n += 1
-    for m, _ in steps:
+    for m, *_ in steps:
         if m.startswith('~'): continue
         step_check(m, ans if sol is None else None, sol); n += 1
 print('exercises', len(EX), 'math lines checked', n)
-CSS = BASE + '''
+CSS = BASE + TMAP_CSS + '''
 .ex{break-inside:avoid;border:.25mm solid var(--line);border-radius:1.6mm;padding:1.6mm 2.8mm;margin:0 0 2mm;background:#fff}
 .ex .id{display:inline-block;background:var(--navy);color:#fff;border-radius:1mm;padding:0 2mm;font-weight:700;margin-left:2mm;direction:ltr;unicode-bidi:isolate}
 .ex .eq{font-size:14pt;text-align:center;margin:1.2mm 0 .6mm}
@@ -27,6 +27,8 @@ h2{font-size:14pt;color:var(--navy);margin:4mm 0 1.5mm;border-bottom:.5mm solid 
 .sys{direction:ltr;unicode-bidi:isolate;border-left:.8mm solid var(--navy);padding:0 3mm;margin:1mm auto;width:max-content;font-size:13pt;font-weight:700}.sys span{display:block}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .6mm;font-size:.9em}.frac>span{padding:0 1.2mm}.frac>span:first-child{border-bottom:.3mm solid currentColor}
 .optag{display:inline-block;margin-left:5mm;color:#c4421f;font-weight:700}.kh{background:#c9f0b4;border-radius:1mm;padding:0 .8mm}.kc{border:.5mm solid #e0454f;border-radius:3mm;padding:0 .8mm}.kx{text-decoration:line-through;text-decoration-color:#e0454f;opacity:.6}
+.one ol.st li{display:list-item;min-height:7mm}.one ol.st li::after{content:"";display:block;clear:both}.one ol.st li>.eq{float:left;margin:0 0 0 2mm;font-size:12.8pt}
+.one .ex{break-inside:auto}.one .ex>p{break-after:avoid}.one .ex li{break-inside:avoid}.one .ex .fin{break-before:avoid}
 .fin{background:var(--incbg);border-right:1.2mm solid var(--inc);border-radius:1mm;padding:.8mm 2.6mm;font-weight:700}
 '''
 head = lambda t, s: (f'<div class="hd"><div class="k">{COURSE} · המרכז האקדמי למשפט ולעסקים, רמת גן</div><h1 class="t">{t}</h1><div class="s">{s}</div><div class="cr">{CR1}<br>{CR2}</div></div>')
@@ -48,12 +50,13 @@ def body(sol, meetings):
         for ti, (tm, tn) in enumerate(TOPICS):
             if tm != mt: continue
             k += 1
-            out += f'<h2>{k}. {tn}</h2><div class="two">'
+            out += f'<h2>{k}. {tn}</h2><div class="{"one" if sol and mt >= 3 else "two"}">'   # solutions with board maps: one column
             for eid, t, q, expr, ans, steps in EX:
                 if t != ti: continue
                 b = f'<div class="ex"><p><span class="id">{eid}</span>{TX(q)}</p>{QEQ(expr)}'
                 if sol:
-                    b += '<ol class="st">' + ''.join(f'<li>{TX(note)}' + (EQ(m.lstrip('=~') if not m.startswith('=') else '= ' + m[1:]) if m.strip('~') else '') + '</li>' for m, note in steps) + f'</ol><div class="fin">תשובה: {ANS(ans)}</div>'
+                    # a stage may carry a third item: the board map (meeting 3 on), drawn under its note
+                    b += '<ol class="st">' + ''.join(f'<li>{TX(st[1])}' + (EQ(st[0].lstrip('=~') if not st[0].startswith('=') else '= ' + st[0][1:]) if st[0].strip('~') else '') + (st[2] if len(st) > 2 else '') + '</li>' for st in steps) + f'</ol><div class="fin">תשובה: {ANS(ans)}</div>'
                 out += b + '</div>'
             out += '</div>'
     return out

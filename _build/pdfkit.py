@@ -51,3 +51,25 @@ def to_pdf(page, out, budget=8000):
     import fitz
     doc = fitz.open(out); txt = ''.join(pg.get_text() for pg in doc)
     print(os.path.basename(out), 'pages', len(doc), 'bytes', os.path.getsize(out), 'fonts', sorted({f[3].split('+')[-1] for pg in doc for f in pg.get_fonts()}), 'bad chars', [c for c in '—־–…' if c in txt])
+
+# The board map of meeting 3 on (qlib.TMAP): the template in words, arrows, the numbers of the question, then decimals.
+# Only the booklet and the summaries from meeting 3 on add it, so the older PDFs keep their exact CSS.
+TMAP_CSS = '''
+.tmap{display:grid;width:max-content;max-width:100%;margin:1.2mm auto;align-items:center;justify-items:center;font-size:12.4pt;font-weight:700;color:#1b2d55;direction:ltr;break-inside:avoid}
+.tmap .tc{padding:.5mm 1.2mm;line-height:1.2;white-space:nowrap}.tmap .tc.tmo{padding:.5mm .5mm}
+.tmap .tc.tw{font-size:10.6pt;border-radius:2mm;padding:.7mm 2mm;margin:0 .5mm;white-space:normal;max-width:30mm;text-align:center;line-height:1.1}
+.tmap .ta{font-size:11pt;line-height:1;padding:0}
+.tmap .tnote{justify-self:start;font-size:9.6pt;color:#5d6a86;max-width:38mm;min-width:20mm;line-height:1.2;padding-left:3mm;white-space:normal;text-align:right;direction:rtl}
+.tmap .tml{font-size:9.6pt;max-width:30mm;text-align:center;line-height:1.15;white-space:normal;padding:0 .5mm .5mm;direction:rtl}
+.tmap .k-g{color:#22741f}.tmap .tc.tw.k-g{background:#dcf5d1;box-shadow:inset 0 0 0 .4mm #7cc46a}
+.tmap .k-b{color:#1f56b3}.tmap .tc.tw.k-b{background:#dde9ff;box-shadow:inset 0 0 0 .4mm #7aa6ee}
+.tmap .k-p{color:#5b35c4}.tmap .tc.tw.k-p{background:#ece4ff;box-shadow:inset 0 0 0 .4mm #a68cf0}
+.tmap .k-o{color:#b5600b}.tmap .tc.tw.k-o{background:#ffe6c7;box-shadow:inset 0 0 0 .4mm #f0ae5a}
+.tmap .k-t{color:#087469}.tmap .tc.tw.k-t{background:#d9f3ef;box-shadow:inset 0 0 0 .4mm #6cc7ba}
+.tmap .k-n{color:#8a93aa}
+.tmap .hlb{background:#c9f0b4}.tmap .hlL{border-radius:2mm 0 0 2mm}.tmap .hlR{border-radius:0 2mm 2mm 0}.tmap .hlL.hlR{border-radius:2mm}
+.hl{border-radius:1mm;padding:0 .8mm;font-weight:700}.hl-g{background:#dcf5d1;color:#22741f}.hl-b{background:#dde9ff;color:#1f56b3}.hl-p{background:#ece4ff;color:#5b35c4}.hl-o{background:#ffe6c7;color:#b5600b}.hl-t{background:#d9f3ef;color:#087469}
+.kG{color:#22741f}.kO{color:#b5600b}.kB{color:#1f56b3}.kP{color:#5b35c4}.kT{color:#087469}
+.tmap .frac{font-size:.92em}
+.row .tmap .tnote{display:none}
+'''

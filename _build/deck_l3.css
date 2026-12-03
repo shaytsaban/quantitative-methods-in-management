@@ -34,3 +34,47 @@
 /* graph slides: the question and the graph take the wider column, the steps the narrower one */
 .qg.gw{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 .gz text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+/* the board map (meeting 3 after class): the template in words, arrows, the numbers of the question, then decimals */
+.tmap{display:grid;width:max-content;max-width:100%;margin:4px auto;align-items:center;justify-items:center;row-gap:0;column-gap:0;font-size:26px;font-weight:600;color:#1b2d55}
+.tmap .tc{padding:3px 7px;line-height:1.25;white-space:nowrap}
+.tmap .tc.tmo{padding:3px 3px;color:#1b2d55}
+.tmap .tc.tw{font-size:21px;font-weight:800;border-radius:12px;padding:5px 12px;margin:0 3px;white-space:nowrap}
+.tmap .ta{font-size:22px;line-height:1;font-weight:900;padding:1px 0}
+.tmap .tnote{justify-self:start;font-size:16.5px;font-weight:700;color:#5d6a86;max-width:240px;line-height:1.3;padding-left:16px;white-space:normal;text-align:right}
+.tmap .tml{font-size:15px;font-weight:700;max-width:150px;text-align:center;line-height:1.2;white-space:normal;padding:1px 4px 3px}
+.tmap .k-g{color:#22741f}.tmap .tc.tw.k-g{background:#dcf5d1;box-shadow:inset 0 0 0 2px #7cc46a}
+.tmap .k-b{color:#1f56b3}.tmap .tc.tw.k-b{background:#dde9ff;box-shadow:inset 0 0 0 2px #7aa6ee}
+.tmap .k-p{color:#5b35c4}.tmap .tc.tw.k-p{background:#ece4ff;box-shadow:inset 0 0 0 2px #a68cf0}
+.tmap .k-o{color:#b5600b}.tmap .tc.tw.k-o{background:#ffe6c7;box-shadow:inset 0 0 0 2px #f0ae5a}
+.tmap .k-t{color:#087469}.tmap .tc.tw.k-t{background:#d9f3ef;box-shadow:inset 0 0 0 2px #6cc7ba}
+.tmap .k-n{color:#8a93aa}
+.tmap .hlb{background:#c9f0b4}.tmap .hlL{border-radius:10px 0 0 10px}.tmap .hlR{border-radius:0 10px 10px 0}.tmap .hlL.hlR{border-radius:10px}
+.hl{border-radius:6px;padding:0 4px;font-weight:800}.hl-g{background:#dcf5d1;color:#22741f}.hl-b{background:#dde9ff;color:#1f56b3}.hl-p{background:#ece4ff;color:#5b35c4}.hl-o{background:#ffe6c7;color:#b5600b}.hl-t{background:#d9f3ef;color:#087469}
+.tstep .tmap,.wkr .tmap{font-size:23px;margin:6px auto 2px}.tstep .tmap .tc.tw,.wkr .tmap .tc.tw{font-size:18.5px}.tstep .tmap .tnote{font-size:15px}
+.bd{display:flex;flex-direction:column;gap:9px}
+.bd .bdq p{margin:0}.bd .bdq p+p{margin-top:4px}
+.bdm{background:#fff;border-radius:16px;box-shadow:0 2px 0 var(--line);padding:8px 14px}
+.bdl.c2{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;gap:7px 12px}
+.bdl .wkr .eq{text-align:center}
+.kG{color:#22741f}.kO{color:#b5600b}.kB{color:#1f56b3}.kP{color:#5b35c4}.kT{color:#087469}
+/* meeting 3 after class: a 2-topic home route, the six-card templates slide */
+.route.r2{grid-template-columns:repeat(2,1fr)}.route.r2 .rcard{min-height:150px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:6px}
+.tgrid .card{padding:8px 12px}.tgrid .ct{font-size:18.5px}.tgrid .tmap{font-size:19px;margin:2px auto}.tgrid .tmap .tc.tw{font-size:15px;padding:3px 7px;margin:0 1px}
+.tgrid .eq{font-size:20px;margin:2px 0}.tgrid p{font-size:16px;line-height:1.3;margin:2px 0}
+.tmap .tc.tw{white-space:normal;max-width:150px;text-align:center;line-height:1.15}
+.tmap .tml{font-size:16.5px}
+.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tgrid .tmap{font-size:21px}.tgrid .tmap .tc.tw{font-size:16.5px;padding:4px 9px}
+.bdl.c3{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,1fr);gap:7px 12px}
+.bdm{padding:4px 14px}.tmap .ta{font-size:20px}
+.tmap .tnote{min-width:96px}
+.tstep .tmap{font-size:25px}.tstep .tmap .tml{font-size:16.5px}.tstep .tmap .tnote{font-size:16.5px}
+/* inside a staged solution the step's own text says what the map rows are: no notes column there */
+.tstep .tmap .tnote{display:none}
+.bdm .tmap{font-size:24px;margin:0 auto}
+.tgrid .tmap{font-size:24px}.tgrid p{font-size:16.5px}
+.g55 .bdm .tmap .tc.tw{max-width:118px}
+.row.g55.fw>*:first-child{flex:1.6 1 0}
+.g55.fw .bdm .tmap .tc.tw{max-width:128px}
+.tgrid .tmap .tc.tw{font-size:18.5px}
