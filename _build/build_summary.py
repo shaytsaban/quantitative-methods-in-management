@@ -68,6 +68,14 @@ li.ebad{color:#b3261e}li.ebad .m{text-decoration:line-through}.efix{background:#
 .goal{color:#087469;font-size:10.8pt;margin:-.4mm 0 1mm}
 '''
 if LESSON >= 3: CSS += TMAP_CSS   # the board map (meeting 3 on)
+if LESSON >= 4:   # the clear plane (content_l4lib.py: GX): compact. No halo behind the labels here: stroked text enters the PDF as an unnamed font
+    CSS += '''
+.gxw{max-width:74mm!important;margin:1mm auto!important;break-inside:avoid}.gxw svg.gx{width:100%;height:auto;overflow:visible}
+.gx-leg{display:flex;flex-wrap:wrap;gap:1mm 4mm;justify-content:center;font-size:10pt;font-weight:700;margin-top:.5mm}.gx-leg .lg1{display:inline-flex;align-items:center;gap:1.5mm}
+.gx-leg .sw{display:inline-block;width:6mm;height:1.3mm;border-radius:1mm}.gx-leg em{font-style:normal;font-weight:400}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;break-inside:avoid}.g3 .gxw{max-width:52mm!important}.g3 p{margin:.3mm 0;font-size:10.5pt}.g3 b.ct{display:block;font-size:11pt}
+.row.g4{gap:2mm}.row.g4 .gxw{max-width:42mm!important}.row.g4 p{font-size:10pt;margin:.5mm 0}
+'''
 parts = {}
 for s in SL:
     if s['id'] in SKIP: continue

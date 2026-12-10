@@ -1,0 +1,113 @@
+/* meeting 4 on: the clear plane, its enlarged view, and the hands-on graph activities (graph_l4.js). Kept out of the earlier
+   style files so meetings 1 to 3 rebuild byte-identical. */
+.gxw{position:relative;width:100%;box-sizing:border-box;background:#fff;border-radius:16px;box-shadow:0 2px 0 var(--line),0 10px 26px rgba(22,33,58,.06);padding:8px 10px 8px;margin:0 auto}
+.gxw.zoomable{padding-top:38px}
+.gxw svg.gx{overflow:visible}
+svg.gx .hal{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+svg.gx .tk{stroke-width:4px}
+.gxz{position:absolute;top:6px;left:10px;z-index:2;font:800 16.5px/1 Heebo,sans-serif;color:#1b2d55;background:#fff3c4;border:1.5px solid #e8b20c;border-radius:99px;padding:6px 12px;cursor:zoom-in}
+.gxz:hover{background:#ffe89a}
+.gx-leg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:6px 4px 2px;font-size:19px;font-weight:700;color:var(--ink)}
+.gx-leg .lg1{display:inline-flex;align-items:center;gap:7px}
+.gx-leg .sw{display:inline-block;width:26px;height:6px;border-radius:3px;flex:none}
+.gx-leg em{font-style:normal;font-weight:500;color:var(--ink2);font-size:17.5px}
+.gx-leg .m{color:var(--ink)}
+/* an activity with a plane: the plane in one column, the task and the feedback in the other */
+.gxrow{display:flex;gap:18px;align-items:flex-start}
+.gxrow>.gx-col{flex:0 0 auto;width:var(--gw,492px);max-width:52%}
+.gxrow>.gx-side{flex:1 1 0;min-width:0;gap:10px}
+.gxrow .tasktxt{margin-bottom:0}
+.gxw.live{cursor:crosshair;touch-action:manipulation;padding:8px 10px}
+.gxw.live svg{user-select:none;-webkit-user-select:none}
+svg.gx .ghost{fill:#1b2d55;opacity:.22;pointer-events:none}
+svg.gx .gd{transform-box:fill-box;transform-origin:50% 50%}
+svg.gx .gd circle{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.3);transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+svg.gx .gd.on circle{transform:scale(1)}
+svg.gx .gd.bad circle{stroke:#fff}
+svg.gx .lv,svg.gx .lv *{pointer-events:none}
+.gplot .gfb,.gdraw .gfb,.glab .gfb{min-height:110px;margin-top:0;font-size:19.5px}.gplot .gfb{min-height:142px}
+.gtab .fbbar{min-height:66px;margin-top:8px}
+.gp-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.gp-t{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 12px 5px 10px;font-size:21px;font-weight:700;opacity:.55}
+.gp-t b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-size:17px;direction:ltr}
+.gp-t.cur{opacity:1;border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,106,77,.18)}
+.gp-t.done{opacity:1;border-color:#25a65f;background:#e3f6ea}
+.gp-t .gp-s{display:inline-block;min-width:15px;font-size:17px;font-weight:800;color:#1d7f49}.gp-t.done .gp-s::after{content:'✓'}
+/* the table whose points appear on the plane */
+.ctf td{font-size:21px}.ctf td .m{font-size:1.05em}
+.gtab .ctab input.ex{width:104px}
+svg.gx .tp{opacity:0;transition:opacity .3s ease}svg.gx .tp circle{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.3);transition:transform .4s cubic-bezier(.2,.9,.3,1.5)}
+svg.gx .tp.on{opacity:1}svg.gx .tp.on circle{transform:scale(1)}
+svg.gx .tl{opacity:0}svg.gx .tl.on{opacity:1}
+svg.gx .tl line{stroke-dasharray:1 1}
+/* the line lab */
+.lab-top{display:flex;gap:12px;align-items:stretch}
+.lab-eqs{flex:1 1 0;background:#fff;border-radius:14px;box-shadow:0 2px 0 var(--line);padding:8px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.lab-eq{font-size:34px;font-weight:700;color:var(--navy2);text-align:center;white-space:nowrap;margin:0}
+.lab-eq i{font-family:'Times New Roman',Times,serif;font-style:italic;font-size:1.14em}
+.lab-wr{font-size:19px;color:var(--ink2);text-align:center;margin-top:2px}
+.cm{color:#1f56b3}.cn{color:#22741f}.cm .m,.cn .m{color:inherit}
+.lab-ctls{display:flex;flex-direction:column;gap:8px}
+.lab-ctl{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;box-shadow:0 2px 0 var(--line);padding:6px 12px;font-size:20px;font-weight:700;border-right:7px solid #1f56b3}
+.lab-ctl.cn{border-right-color:#22741f;color:var(--ink)}.lab-ctl.cm{color:var(--ink)}
+.lab-ctl .lab-nm{min-width:112px}
+.lab-ctl output{min-width:54px;text-align:center;font-size:26px;font-weight:800;color:#1f56b3}.lab-ctl.cn output{color:#22741f}
+.lb{width:46px;height:42px;border-radius:11px;background:var(--navy2);color:#fff;font:800 27px/1 Heebo,sans-serif;cursor:pointer}
+.lb:disabled{opacity:.3;cursor:default}.lb:not(:disabled):hover{background:var(--coral)}
+.lab-say{background:#fff;border-radius:14px;box-shadow:0 2px 0 var(--line);padding:8px 14px}
+.lab-say p{margin:0;font-size:20px;line-height:1.45}
+.lab-mis{border-right-color:#6d4df2}
+.glab .abtn.nxm.ghost{background:#fff;color:var(--ink)}
+/* one line per plane: which equation is it? */
+.gm-grid{display:grid;gap:12px}
+.gm-card{position:relative;background:#fff;border-radius:16px;box-shadow:0 2px 0 var(--line);padding:8px 8px 10px;display:flex;flex-direction:column;gap:8px;border:2.5px solid transparent}
+.gm-card .gxw{box-shadow:none;padding:0;background:none}
+.gm-card.solved{border-color:#25a65f;background:#f3fbf5}
+.gm-n{position:absolute;top:8px;right:10px;z-index:1;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy2);color:#fff;font-size:17px}
+.gm-o{display:flex;flex-direction:column;gap:6px}
+.gm-o .so{margin:0;font-size:20px;padding:6px 8px;text-align:center;cursor:pointer}
+.gm-o .so .m{font-size:1em}
+.gm-foot{display:flex;gap:12px;align-items:stretch;margin-top:10px}.gm-foot .fbbar{flex:1 1 0;min-height:58px;margin:0;font-size:19.5px}.gm-foot .actbar{margin:0;align-items:center}
+.cells.autochk .actbar{display:none}.cells.autochk .fbbar{min-height:0;margin-top:6px;font-size:18.5px}.cells.autochk{margin:0}
+/* three small planes side by side, each with its caption */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g3 .gcard{background:#fff;border-radius:16px;box-shadow:0 2px 0 var(--line);padding:8px 10px 10px;text-align:center}
+.g3 .gcard .gxw{box-shadow:none;padding:0}
+.g3 .gcard b.ct{display:block;font-size:22px;margin-top:4px}.g3 .gcard p{margin:2px 0 0;font-size:19.5px;line-height:1.35}
+/* a plane beside a short text column */
+.gside{display:flex;gap:18px;align-items:flex-start}
+.gside>.gx-col{flex:0 0 auto;width:var(--gw,492px);max-width:54%}
+.gside>.col{flex:1 1 0;min-width:0}
+/* the enlarged view */
+.slide .zo{display:none}
+.gxov{position:fixed;inset:0;z-index:9000;background:rgba(10,18,36,.88);display:none;align-items:center;justify-content:center;padding:1.4vh 1.4vw}
+.gxov.open{display:flex}
+.gxo-box{background:#f6f2ea;border-radius:18px;width:100%;height:100%;display:flex;flex-direction:column;padding:12px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.4);gap:10px}
+.gxo-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.gxo-t{font-size:clamp(18px,2.1vw,30px);color:#1b2d55}
+.gxo-mid{flex:1;min-height:0;display:flex;gap:14px}
+.gxo-side{flex:0 0 31%;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.gxo-q{background:#fff;border-radius:14px;padding:9px 14px;font-size:clamp(15px,1.5vw,21px);line-height:1.4;font-weight:600;color:#16213a;border-right:6px solid #ff6a4d}
+.gxo-h{font-size:clamp(14px,1.3vw,18px);color:#5d6a86}
+.gxo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow:auto;counter-reset:gx}
+.gxo-li{counter-increment:gx;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:7px 12px;font-size:clamp(15px,1.5vw,21px);font-weight:700;color:#16213a;cursor:pointer;opacity:.45;border:2.5px solid transparent;line-height:1.3}
+.gxo-li::before{content:counter(gx);flex:none;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#e9e4d8;color:#16213a;font-size:.82em;font-weight:800}
+.gxo-li .mk{flex:none;display:inline-block;width:16px;height:16px;border-radius:50%}
+.gxo-li .mk.ln{width:30px;height:7px;border-radius:4px}.gxo-li .mk.st{width:22px;height:5px;border-radius:0;background-image:linear-gradient(90deg,rgba(255,255,255,.75) 40%,transparent 40%);background-size:9px 100%}
+.gxo-li.done{opacity:.8}.gxo-li.cur{opacity:1;border-color:#1b2d55;box-shadow:0 4px 14px rgba(22,33,58,.16)}
+.gxo-li.cur::before{background:#1b2d55;color:#fff}
+.gxo-li .m{color:inherit}
+.gxo-svg{flex:1;min-width:0;min-height:0;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px}
+.gxo-svg svg{width:100%;height:100%;font-family:Rubik,Heebo,sans-serif}
+.gxo-bar{display:flex;align-items:center;gap:12px}
+.gxo-cap{flex:1;background:#fff;border-radius:14px;padding:8px 16px;font-size:clamp(17px,1.9vw,27px);font-weight:600;color:#16213a;line-height:1.38;min-height:2.9em;display:block}
+.gxo-cap .m{font-size:1.05em}
+.gxo-k{font-size:clamp(13px,1.3vw,17px);color:#5d6a86;font-weight:700;white-space:nowrap}
+.gxov button{font:800 clamp(14px,1.4vw,19px) Heebo,sans-serif;border-radius:12px;padding:9px 16px;border:2px solid #1b2d55;background:#fff;color:#1b2d55;cursor:pointer}
+.gxov .gxo-next{background:#1b2d55;color:#fff}.gxov button:disabled{opacity:.35;cursor:default}
+.gz [data-z]{opacity:0;transition:opacity .4s ease}.gz [data-z].gz-on{opacity:1}.gz [data-z].gz-on.gz-old{opacity:.42}
+.gz .zo{display:block}
+.gz line[pathLength]{stroke-dasharray:1 1}
+.gz .gz-cur{filter:drop-shadow(0 0 3px #ffd84d) drop-shadow(0 0 7px #ffd84d)}
+.gz [data-an="pop"] circle{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.3);transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.gz .gz-on[data-an="pop"] circle{transform:scale(1)}.gz .gz-cur[data-an="pop"] circle{transform:scale(1.25)}
+@media print{.gxz{display:none}}

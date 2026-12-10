@@ -7,9 +7,10 @@ SRC = os.path.join(H, '..', 'lectures', f'lecture-{ARG}', 'presentation.html') i
 LESSON = int(ARG) if ARG.isdigit() else int((re.search(r'lecture-(\d+)', ARG) or re.search(r'(\d+)', os.path.basename(ARG)) or [0, 1])[1])
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 TEST = r'''
+addEventListener('unhandledrejection',e=>{document.documentElement.setAttribute('data-err',String(e.reason&&e.reason.stack||e.reason).slice(0,600));});
 window.onerror=(m,u,l,c,e)=>{document.documentElement.setAttribute('data-err',m+' @'+l+':'+c);};
 (async function(){
-const D=window.__deck,R={errors:[],overflow:[],small:[],mc:[],act:[],chars:[],bidi:[],wide:[],reveal:[]};
+const D=window.__deck,R={errors:[],overflow:[],small:[],mc:[],act:[],chars:[],bidi:[],wide:[],reveal:[],gz:[]};
 const st=document.createElement('style');st.textContent='*{transition:none!important;animation:none!important}';document.head.appendChild(st);
 const stage=document.getElementById('stage');
 const rel=e=>{const s=stage.getBoundingClientRect(),r=e.getBoundingClientRect(),k=s.width/1280;return{t:(r.top-s.top)/k,b:(r.bottom-s.top)/k,l:(r.left-s.left)/k,r:(r.right-s.left)/k,w:r.width/k,h:r.height/k};};
@@ -76,6 +77,46 @@ async function solve(s){
   ls[m.bad].click();if(!b.classList.contains('solved')||!fb.classList.contains('good')||b.querySelector('.efix').hidden)bad.push({why:'wrong line not accepted'});
   b.querySelector('.rst').click();if(b.classList.contains('solved')||!b.querySelector('.efix').hidden)bad.push({why:'reset'});ls[m.bad].click();
   A(b.id,'err',!bad.length,{bad});});
+ // ---- meeting 4 on: the hands-on graph activities (graph_l4.js), by real clicks on the plane, and the enlarged view
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const clickAt=(svg,x,y)=>{const c=JSON.parse(svg.dataset.s),r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;const px=c.L+(x-c.x0)*c.sx,py=c.T+(c.y1-y)*c.sy;
+  svg.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+(px-vb.x)/vb.width*r.width,clientY:r.top+(py-vb.y)/vb.height*r.height}));};
+ for(const b of s.querySelectorAll('.gtab')){await wait(40);const m=byId[b.id];const bad=[];const on=b.querySelectorAll('svg .tp.on').length;if(!m||on!==m.gtab)bad.push({why:'points on the plane',on});if(!b.querySelector('svg .tl.on'))bad.push({why:'line not drawn'});
+  b.querySelector('.rst').click();await wait(40);if(b.querySelectorAll('svg .tp.on').length||b.querySelector('svg .tl.on'))bad.push({why:'reset keeps the points'});
+  const ins=[...b.querySelectorAll('input.ex')];ins[0].value=m.ans[0];ins[0].dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await wait(40);if(b.querySelectorAll('svg .tp.on').length!==1)bad.push({why:'Enter does not put the first point',on:b.querySelectorAll('svg .tp.on').length});
+  ins.forEach((i,k)=>{i.value=m.ans[k];});b.querySelector('.chk').click();await wait(40);if(b.querySelectorAll('svg .tp.on').length!==m.gtab||!b.querySelector('svg .tl.on'))bad.push({why:'solved state'});A(b.id+'-plane','gtab',!bad.length,{bad});}
+ for(const b of s.querySelectorAll('.gplot')){const m=byId[b.id],svg=b.querySelector('svg.gx'),fb=b.querySelector('.gfb');const bad=[];if(!m||!b.__gx){A(b.id,'gplot',false,{why:'manifest'});continue;}
+  m.tasks.forEach(([x,y],k)=>{const w=x!==y?[y,x]:[x+1,y];clickAt(svg,w[0],w[1]);if(!fb.classList.contains('wrong')||b.__gx.state().k!==k)bad.push({why:'wrong click accepted',k});measure(s,D.cur(),'plot-wrong');
+   clickAt(svg,x,y);if(b.__gx.state().k!==k+1||!fb.classList.contains('good'))bad.push({why:'right click rejected',k,fb:plain(fb).slice(0,60)});});
+  if(!b.classList.contains('solved')||b.__gx.state().dots!==m.tasks.length)bad.push({why:'not solved',st:b.__gx.state()});
+  b.querySelector('.gbar .rst').click();if(b.__gx.state().k!==0||b.__gx.state().dots!==0||b.classList.contains('solved'))bad.push({why:'reset'});
+  m.tasks.forEach(()=>b.querySelector('.gbar .shw').click());if(!b.classList.contains('solved'))bad.push({why:'show'});A(b.id,'gplot',!bad.length,{n:m.tasks.length,bad});}
+ for(const b of s.querySelectorAll('.gdraw')){const m=byId[b.id],svg=b.querySelector('svg.gx'),fb=b.querySelector('.gfb');const bad=[];if(!m||!b.__gx){A(b.id,'gdraw',false,{why:'manifest'});continue;}
+  b.querySelector('.gbar .rst').click();
+  clickAt(svg,m.bad[0],m.bad[1]);if(!fb.classList.contains('wrong')||b.__gx.state().solved)bad.push({why:'point off the line accepted'});measure(s,D.cur(),'draw-wrong');
+  clickAt(svg,m.good[0][0],m.good[0][1]);if(!fb.classList.contains('good')||b.__gx.state().n!==1||b.__gx.state().bad)bad.push({why:'first point',st:b.__gx.state()});
+  clickAt(svg,m.good[0][0],m.good[0][1]);if(b.__gx.state().n!==1||b.__gx.state().solved)bad.push({why:'same point twice'});
+  clickAt(svg,m.good[1][0],m.good[1][1]);if(!b.__gx.state().solved||!b.__gx.state().line||!b.classList.contains('solved'))bad.push({why:'two points do not draw the line',st:b.__gx.state()});measure(s,D.cur(),'draw-done');
+  b.querySelector('.gbar .rst').click();if(b.__gx.state().n||b.__gx.state().solved||b.classList.contains('solved'))bad.push({why:'reset'});
+  const inner=b.querySelector('.cells');if(inner&&[...inner.querySelectorAll('input.ex')].some(i=>i.value))bad.push({why:'reset leaves the table'});
+  b.querySelector('.gbar .shw').click();if(!b.__gx.state().solved||(inner&&!inner.classList.contains('solved')))bad.push({why:'show'});A(b.id,'gdraw',!bad.length,{bad});}
+ for(const b of s.querySelectorAll('.glab')){const m=byId[b.id];const bad=[];if(!m||!b.__gx){A(b.id,'glab',false,{why:'manifest'});continue;}
+  const press=(key,d)=>{const x=b.querySelector('.lb[data-k="'+key+'"][data-d="'+d+'"]');if(x.disabled){bad.push({why:'button disabled',key,d});return;}x.click();};
+  m.missions.forEach((t,k)=>{let st=b.__gx.state();if(st.k!==k||st.ok)bad.push({why:'mission start',k,st});
+   for(const [key,stp] of [['m',m.mstep],['n',m.nstep]]){if(t[key]===undefined)continue;let guard=0;while(Math.abs(b.__gx.state()[key]-t[key])>1e-9&&guard++<60){const cur=b.__gx.state();
+     const last=Math.abs(Math.abs(cur[key]-t[key])-stp)<1e-9&&(key==='n'||t.n===undefined||Math.abs(cur.n-t.n)<1e-9);if(!last&&cur.ok)bad.push({why:'solved too early',k});press(key,t[key]>cur[key]?1:-1);}}
+   st=b.__gx.state();if(!st.ok)bad.push({why:'mission not recognised',k,st});if(!b.querySelector('.gfb').classList.contains('good'))bad.push({why:'no praise',k});if(st.lines<1)bad.push({why:'no line drawn',k});measure(s,D.cur(),'lab-'+k);b.__gx.next();});
+  if(!b.classList.contains('solved'))bad.push({why:'not solved at the end'});
+  b.querySelector('.gbar .rst').click();const st=b.__gx.state();if(st.k!==0||st.m!==m.m||st.n!==m.n||b.classList.contains('solved'))bad.push({why:'reset',st});A(b.id,'glab',!bad.length,{n:m.missions.length,bad});}
+ for(const w of s.querySelectorAll('.gxw.zoomable')){const bad=[],Z=window.__gzoom,ov=document.getElementById('gxov');w.querySelector('.gxz').click();let st=Z.state();if(!st.open||st.n<1){R.gz.push({id:s.id,ok:false,why:'does not open'});continue;}
+  const cap=ov.querySelector('.gxo-cap'),lis=[...ov.querySelectorAll('.gxo-li')];if(lis.length!==st.n)bad.push({why:'list length'});
+  if(ov.querySelectorAll('.gxo-svg .gz-on').length)bad.push({why:'step 0 shows objects'});
+  for(let k=1;k<=st.n;k++){Z.next();const cur=ov.querySelectorAll('.gxo-svg .gz-cur').length,c=lis.filter(l=>l.classList.contains('cur'));if(!cur)bad.push({why:'no object lit',k});if(c.length!==1||lis.indexOf(c[0])!==k-1)bad.push({why:'list not in step',k});
+   if(plain(cap).length<12)bad.push({why:'no caption',k});{const n0=R.bidi.length;bidi(ov);if(R.bidi.length>n0){bad.push({why:'direction of a math run',k,what:R.bidi.slice(n0,n0+2)});R.bidi.length=n0;}}if(!plain(lis[k-1]).length)bad.push({why:'empty title',k});if(cap.scrollHeight>cap.clientHeight+3)bad.push({why:'caption overflows',k,t:plain(cap).slice(0,40)});}
+  if(st.n>1){Z.next();if(!plain(cap).includes('התמונה המלאה')||ov.querySelectorAll('.gxo-svg .gz-old').length)bad.push({why:'full picture'});}
+  const bx=ov.querySelector('.gxo-box').getBoundingClientRect(),ls=ov.querySelector('.gxo-list');if(bx.bottom>innerHeight+1||bx.right>innerWidth+1||bx.top<-1)bad.push({why:'outside the screen'});if(ls.scrollHeight>ls.clientHeight+3)bad.push({why:'list overflows'});
+  const q=ov.querySelector('.gxo-q');if(!q.hidden&&plain(q).length<8)bad.push({why:'no context line'});
+  Z.close();if(Z.state().open)bad.push({why:'does not close'});R.gz.push({id:s.id,ok:!bad.length,n:st.n,bad});}
  s.querySelectorAll('.mc').forEach(q=>{const m=byId[q.id];const a=+q.dataset.a,os=[...q.querySelectorAll('.o')];let ok=!!m&&os.length===m.n&&plain(os[a]).slice(3)===m.right.replace(/\s+/g,' ').trim();const w=(a+1)%os.length;os[w].click();ok=ok&&os[w].classList.contains('bad')&&os[a].classList.contains('ok')&&getComputedStyle(q.querySelector('.w')).display!=='none';
   q.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));os[a].click();ok=ok&&os[a].classList.contains('ok')&&!os.some(o=>o.classList.contains('bad'));R.mc.push({id:q.id,ok,a,n:os.length});});}
 for(let i=0;i<D.slides.length;i++){const s=D.slides[i];D.show(i);measure(s,i,'first');D.setAll(s,true);measure(s,i,'open');wide(s);bidi(s);small(s);
@@ -179,3 +220,6 @@ for k in ('overflow', 'wide', 'bidi', 'chars', 'reveal', 'small'):
     for x in R[k][:40]: print('   ', json.dumps(x, ensure_ascii=False))
 print('lesson', LESSON, 'activities', len(R['act']), 'of', len(MANI) - sum(m['kind'] == 'mc' for m in MANI), 'in the manifest; typed cases', sum(a.get('cases', 0) for a in R['act']), '; failed', len(bad_act)); [print('   ', json.dumps(a, ensure_ascii=False)[:900]) for a in bad_act[:40]]
 print('mc', len(R['mc']), 'failed', len(bad_mc))
+if R.get('gz'):
+    bad_gz = [g for g in R['gz'] if not g['ok']]
+    print('enlarged views', len(R['gz']), 'steps', sum(g.get('n', 0) for g in R['gz']), 'failed', len(bad_gz)); [print('   ', json.dumps(g, ensure_ascii=False)[:600]) for g in bad_gz[:30]]
