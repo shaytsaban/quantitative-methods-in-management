@@ -338,3 +338,37 @@ def pct_rows(base, changes, final, lab=('המחיר המקורי', 'המחיר �
 def fn_rows(words, syms, cols=('o', '', 'g', '', 'b', '', 'p')):
     """A function from a story, as TMAP arguments: the sentence in words, and the symbols (or numbers) under every word."""
     return list(cols), [[f'"{w}"' if w not in '=+-·' else w for w in words], syms]
+
+
+# ---------------------------------------------------------------- the straight line on the board (meeting 4 on)
+def _pv(v):
+    """A number as it is substituted: a negative one in brackets."""
+    s = str(v)
+    return f'({s})' if s.startswith('-') else s
+
+
+def line_rows(m, n):
+    """The line y = m·x + n: the template in words (שיפוע, חותך: Sarig's short name for the y-intercept), and under it the
+    numbers of the question. Returns cols, rows for TMAP."""
+    return ['', '', 'b', '', '', '', 'g'], [['y', '=', '"שיפוע"', '·', 'x', '+', '"חותך"'], ['y', '=', _pv(m), '·', 'x', '+', _pv(n)]]
+
+
+def ps_rows(x1, y1, m, k='g'):
+    """The line through a point with a given slope, y − y₁ = m·(x − x₁) (Sarig, presentation 3, slide 13): the formula, a
+    label in words under each letter, and the numbers of the question under them. k: the colour of the point.
+    Returns cols, rows, labels (under row 0) for TMAP."""
+    cols = ['', '', k, '', 'b', '', '', k, '']
+    r0 = ['y', '-', 'y₁', '=', 'm', '·(x', '-', 'x₁', ')']
+    r1 = ['y', '-', _pv(y1), '=', _pv(m), '·(x', '-', _pv(x1), ')']
+    lab = ['', '', 'y של הנקודה', '', 'השיפוע', '', '', 'x של הנקודה', '']
+    return cols, [r0, r1], lab
+
+
+def slope_rows(p1, p2, frac, res):
+    """The slope from two points, m = (y₂ − y₁)/(x₂ − x₁): the formula, then the numbers (point 2 orange, point 1 green), the
+    differences and the result. frac: the differences as '{f|3|2}'; res: '1.5' (None: the fraction is the slope). Returns cols, rows, arrows for TMAP."""
+    (xa, ya), (xb, yb) = p1, p2
+    cols = ['b', '', '', '', '', '', '']
+    r0 = ['m', '=', '{f|{O|y₂} - {G|y₁}|{O|x₂} - {G|x₁}}', '', '', '', '']
+    r1 = ['m', '=', f'{{f|{{O|{_pv(yb)}}} - {{G|{_pv(ya)}}}|{{O|{_pv(xb)}}} - {{G|{_pv(xa)}}}}}', '=', frac] + (['=', res] if res else ['', ''])
+    return cols, [r0, r1], [None, [0, 0, 1, 0, 0, 0, 0]]

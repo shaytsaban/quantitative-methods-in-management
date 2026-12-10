@@ -71,13 +71,15 @@ def _gz(n, inner, anim='fade', z=0, cap='', cls=''):
     return f'<g class="{cls}"{za}>{inner}</g>'
 
 
-def PLANE(xr, yr, lines=(), pts=(), tris=(), marks=(), guides=(), W=440, H=None, xs=1, ys=1, xt=None, yt=None, eq=False, n=0, mw=None):
+def PLANE(xr, yr, lines=(), pts=(), tris=(), marks=(), guides=(), W=440, H=None, xs=1, ys=1, xt=None, yt=None, eq=False, n=0, mw=None, quiz=False):
     """A coordinate plane, numbers and math only (no Hebrew inside the SVG).
     lines: dicts m, b, col, n (slide click), lab (small label on the slide), at, dx, dy, anchor.
     pts: (x, y, col, n, label, anchor, caption). tris: slope triangles (x1, y1, x2, y2, col, n, n2). marks: right angles
     (x, y, m1, m2, n). guides: dashed drops from a point to both axes (x, y, n). eq: the same unit on both axes.
     Clicking the plane opens it full screen, built step by step (gzoom_l3.js): every group carries data-z (its step) and
-    data-zc (the caption). Each line brings its intercepts with the axes and a large equation label, shown only there."""
+    data-zc (the caption). Each line brings its intercepts with the axes and a large equation label, shown only there.
+    quiz: the lines are the question (match each line to its equation): no equations and no intercepts in the enlarged view,
+    and each line's caption names it by its small label only."""
     L, R, T, B = 40, 16, 14, 32
     x0, x1 = xr; y0, y1 = yr
     if eq or H is None:
@@ -156,6 +158,7 @@ def PLANE(xr, yr, lines=(), pts=(), tris=(), marks=(), guides=(), W=440, H=None,
             xa, xb = max(x0, c0), min(x1, c1)
         yi = (0, b) if inside(0, b) else None
         xi = (-b / m, 0) if m and inside(-b / m, 0) else None
+        if quiz: yi = xi = None
         if yi and xi and abs(xi[0]) < 1e-9:
             if (0, 0) not in used:
                 add(k, 1, (lambda col=col: (dot(0, 0, col, '(0, 0)', 'start'), 'pop')), f'הישר ${es}$ עובר בראשית הצירים, $(0, 0)$.', zo=True)
@@ -189,7 +192,8 @@ def PLANE(xr, yr, lines=(), pts=(), tris=(), marks=(), guides=(), W=440, H=None,
         BIG.append((bx - wl / 2, by - 15, bx + wl / 2, by + 4))
         big = (f'<text x="{bx:.1f}" y="{by:.1f}" font-size="17" text-anchor="middle" fill="{col}" font-weight="800" stroke="#fff" stroke-width="5" '
                f'paint-order="stroke" stroke-linejoin="round">{SVM(es.replace(" ", ""), 17)}</text>')
-        add(k, 1, (lambda seg=seg, small=small, big=big: (seg, 'draw', small, big)), f'מעבירים את הישר: ${es}$.')
+        if quiz: big = ''
+        add(k, 1, (lambda seg=seg, small=small, big=big: (seg, 'draw', small, big)), f'ישר מספר {ln.get("lab", "")}.' if quiz else f'מעבירים את הישר: ${es}$.')
     for tr in tris:
         xa, ya, xb, yb, col, k = tr[:6]
         k2 = tr[6] if len(tr) > 6 else k
@@ -220,7 +224,7 @@ def PLANE(xr, yr, lines=(), pts=(), tris=(), marks=(), guides=(), W=440, H=None,
         r = e['f']()
         if len(r) == 4:      # a line: drawn, its small slide label, its large label for the enlarged view
             seg, anim, small, big = r
-            parts.append(_gz(e['n'], seg, anim, z, e['cap']) + (_gz(e['n'], small, 'fade', cls='so') if small else '') + ('' if MODE == 'pdf' else _gz(0, big, cls='zo', z=z, cap='')))
+            parts.append(_gz(e['n'], seg, anim, z, e['cap']) + (_gz(e['n'], small, 'fade', cls='so') if small else '') + ('' if MODE == 'pdf' or not big else _gz(0, big, cls='zo', z=z, cap='')))
         else:
             html_, anim = r
             if e['zo'] and MODE == 'pdf': continue     # the enlarged-view parts stay out of the printed summary
