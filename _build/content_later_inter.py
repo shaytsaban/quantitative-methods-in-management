@@ -1,4 +1,4 @@
-# NOT EXECUTED. Kept for the meeting that teaches intersections of lines (Sarig presentation 4, with the parabola).
+# NOT EXECUTED. Kept for meeting 5, which teaches intersections of lines (Sarig presentation 4, with the parabola).
 # Stashed on 2026-12-10 from the meeting 4 draft (git 89b3b9c), when meeting 4 became the line only.
 # To use: exec it from that meeting's content file, after the helpers below exist (SYS, CHK from content_l3lib).
 # ---- head of the old content_l4b.py, for the helpers it relied on
