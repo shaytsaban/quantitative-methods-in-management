@@ -14,7 +14,7 @@ for eid, t, q, expr, ans, steps in EX:
         if m.startswith('~'): continue
         step_check(m, ans if sol is None else None, sol); n += 1
 print('exercises', len(EX), 'math lines checked', n)
-CSS = BASE + TMAP_CSS + '''
+CSS = BASE + TMAP_CSS + ROOT_CSS + '''
 .ex{break-inside:avoid;border:.25mm solid var(--line);border-radius:1.6mm;padding:1.6mm 2.8mm;margin:0 0 2mm;background:#fff}
 .ex .id{display:inline-block;background:var(--navy);color:#fff;border-radius:1mm;padding:0 2mm;font-weight:700;margin-left:2mm;direction:ltr;unicode-bidi:isolate}
 .ex .eq{font-size:14pt;text-align:center;margin:1.2mm 0 .6mm}
@@ -33,6 +33,7 @@ h2{font-size:14pt;color:var(--navy);margin:4mm 0 1.5mm;border-bottom:.5mm solid 
 '''
 head = lambda t, s: (f'<div class="hd"><div class="k">{COURSE} · המרכז האקדמי למשפט ולעסקים, רמת גן</div><h1 class="t">{t}</h1><div class="s">{s}</div><div class="cr">{CR1}<br>{CR2}</div></div>')
 def ANS(a):
+    if isinstance(a, str) and a.startswith('T:'): return TX(a[2:])   # an answer in words
     return MI('(' + ', '.join(a) + ') = (' + ', '.join(a.values()) + ')') if isinstance(a, dict) else MI(a)
 
 

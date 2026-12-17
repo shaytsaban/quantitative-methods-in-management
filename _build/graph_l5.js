@@ -69,3 +69,6 @@ $$('.gpar').forEach(b=>{const C=JSON.parse(b.dataset.cfg),svg=$('svg.gx',b),s=sc
  $('.gbar .rst',b).addEventListener('click',()=>{k=0;a=C.a;c=C.c;b.classList.remove('solved');start();});
  b.__gx={set,next:()=>nx.click(),state:()=>({a,c,k,ok,solved:b.classList.contains('solved'),drawn:$$('path,line',lv).length})};start();});
 })();
+/* The staged solution opens over the exercise: the equation being solved is shown at the top of that window as well. */
+document.querySelectorAll('.try:not(.big)').forEach(b=>{const eq=b.querySelector(':scope>.tqe'),sb=b.querySelector('.solb');if(!eq||!sb)return;
+ sb.addEventListener('click',()=>{const h=document.querySelector('.more-in .more-h.tq');if(h&&!h.parentNode.querySelector('.tqe'))h.after(eq.cloneNode(true));});});
