@@ -76,13 +76,14 @@ if LESSON >= 4:   # the clear plane (content_l4lib.py: GX): compact. No halo beh
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;break-inside:avoid}.g3 .gxw{max-width:52mm!important}.g3 p{margin:.3mm 0;font-size:10.5pt}.g3 b.ct{display:block;font-size:11pt}
 .row.g4{gap:2mm}.row.g4 .gxw{max-width:42mm!important}.row.g4 p{font-size:10pt;margin:.5mm 0}
 '''
+if LESSON >= 5: CSS += ROOT_CSS   # the square root and x₁,₂ (meeting 5 on)
 parts = {}
 for s in SL:
     if s['id'] in SKIP: continue
     parts.setdefault(s['part'], []).append(s)
 TOTAL = max(k for k in parts if k)
-front = ''.join(f'<h3>{TX(s["h"])}</h3>{s["body"]}' for s in parts[None])
-body = f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>'
+front = ''.join(f'<h3>{TX(s["h"])}</h3>{s["body"]}' for s in parts.get(None, []))
+body = f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>' if front else ''
 for nn in range(1, TOTAL + 1):
     op = next(s for s in parts[nn] if s['kind'] == 'opener')
     inner = f'<p class="pq">{TX(op["q"])}</p><p>{TX(op.get("note") or "")}</p><ul class="pl">' + ''.join(f'<li>{TX(x)}</li>' for x in op['learn']) + '</ul>'

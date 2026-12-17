@@ -24,6 +24,25 @@ def LN(m, n, col=_CORAL, lab=None, k=0, t=None, c=None, at=None, note=None, z=Tr
     return dict(kind='line', m=m, n=n, col=col, lab=lab, k=k, t=t, c=c, at=at, note=note, z=z, w=w, dash=dash, leg=leg, ring=ring, lk=k if lk is None else lk)
 
 
+def _par_eqs(a, b, c):
+    """y = ax² + bx + c as plain math."""
+    out = 'y = ' + ('' if a == 1 else '-' if a == -1 else _nm(a)) + 'x^2'
+    if b: out += (' + ' if b > 0 else ' - ') + ('' if abs(b) == 1 else _nm(abs(b))) + 'x'
+    if c: out += (' + ' if c > 0 else ' - ') + _nm(abs(c))
+    return out
+
+
+def PAR(a, b, c, col=_CORAL, lab=None, k=0, t=None, cap=None, at=None, note=None, z=True, w=3.8, xr=None, lk=None):
+    """A parabola y = ax² + bx + c (meeting 5 on). xr: draw only that part of it (a rising or a falling part). The rest is like LN."""
+    return dict(kind='par', a=a, b=b, c_=c, col=col, lab=lab, k=k, t=t, c=cap, at=at, note=note, z=z, w=w, dash=False, leg=True, ring=False, xr=xr, lk=k if lk is None else lk)
+
+
+def _parcap(a, b, c):
+    xv = -b / (2 * a)
+    return (f'$a = {_nm(a)}$, ' + ('חיובי: הפרבולה ישרה, ״מחייכת״.' if a > 0 else 'שלילי: הפרבולה הפוכה, ״בוכה״.')
+            + f' הקודקוד שלה ב-$({_nm(round(xv, 4))}, {_nm(round(a * xv * xv + b * xv + c, 4))})$.')
+
+
 def PT(x, y, col=_NAVY, lab=None, k=0, t=None, c=None, anc='ne', z=True, r=7, d=11):
     """A point. lab: None = its coordinates, '' = none. anc: where the label sits (ne, nw, se, sw, n, s, e, w). d: how far
     from the point (more, for a point right beside an axis)."""
@@ -120,6 +139,8 @@ def GX(xr, yr, items=(), W=480, H=None, xs=1, ys=1, xt=None, yt=None, eq=False, 
     inx = lambda bx: bx[0] >= L - 2 and bx[2] <= W - 4 and bx[1] >= 2 and bx[3] <= H - B + 2
     hit = lambda a, b_, pad=3: not (a[2] + pad < b_[0] or b_[2] + pad < a[0] or a[3] + pad < b_[1] or b_[3] + pad < a[1])
     LINES = [it for it in items if it['kind'] == 'line']
+    PARS = [it for it in items if it['kind'] == 'par']
+    fy = lambda it, x: it['a'] * x * x + it['b'] * x + it['c_'] if it['kind'] == 'par' else it['m'] * x + it['n']
 
     def lab_at(px, py, s, col, anc, fs=17, dist=11):
         w = fs * .57 * len(s) + 2
@@ -137,6 +158,10 @@ def GX(xr, yr, items=(), W=480, H=None, xs=1, ys=1, xt=None, yt=None, eq=False, 
             if o is skip: continue
             ya_, yb_ = (Y(o['m'] * ((xx - L) / sx + x0) + o['n']) for xx in (bx[0], bx[2]))
             if min(ya_, yb_) <= bx[3] + pad and max(ya_, yb_) >= bx[1] - pad: c_ += 1
+        for o in PARS:
+            if o is skip: continue
+            ys_ = [Y(fy(o, (bx[0] + (bx[2] - bx[0]) * j_ / 8 - L) / sx + x0)) for j_ in range(9)]
+            if any(min(p_, q_) <= bx[3] + pad and max(p_, q_) >= bx[1] - pad for p_, q_ in zip(ys_, ys_[1:])): c_ += 1
         return c_
 
     def lab_auto(px, py, s, col, anc, fs=17, dist=11):
@@ -155,6 +180,22 @@ def GX(xr, yr, items=(), W=480, H=None, xs=1, ys=1, xt=None, yt=None, eq=False, 
         if m:
             c0, c1 = sorted(((y0 - n) / m, (y1 - n) / m)); xa, xb = max(x0, c0), min(x1, c1)
         return xa, xb
+
+    def par_ends(it):
+        """The part of a parabola that is inside the frame (its vertex must be inside, or beyond the open side)."""
+        a, b, c = it['a'], it['b'], it['c_']
+        far = y1 if a > 0 else y0
+        d = b * b - 4 * a * (c - far); assert d > 0, ('the parabola is outside the plane', it)
+        r_ = sorted(((-b - d ** .5) / (2 * a), (-b + d ** .5) / (2 * a)))
+        xa, xb = max(x0, r_[0]), min(x1, r_[1])
+        if it['xr']: xa, xb = max(xa, it['xr'][0]), min(xb, it['xr'][1])
+        for v_ in (xa, xb, min(max(-b / (2 * a), xa), xb)): assert y0 - 1e-6 <= fy(it, v_) <= y1 + 1e-6, ('a parabola leaves the plane', it, v_)
+        return xa, xb
+
+    def par_path(it):
+        xa, xb = par_ends(it); ya, yb = fy(it, xa), fy(it, xb)
+        yc = ya + (2 * it['a'] * xa + it['b']) * (xb - xa) / 2      # a parabola is exactly one quadratic Bezier curve
+        return f'M{X(xa):.1f} {Y(ya):.1f} Q{X((xa + xb) / 2):.1f} {Y(yc):.1f} {X(xb):.1f} {Y(yb):.1f}'
 
     # the labels of the stairs and of the walks sit in fixed places: they are taken first. Then every point and its label,
     # so the labels of the lines keep clear of all of them.
@@ -177,17 +218,17 @@ def GX(xr, yr, items=(), W=480, H=None, xs=1, ys=1, xt=None, yt=None, eq=False, 
         if it['kind'] == 'pt': TAKEN.append((X(it['x']) - 9, Y(it['y']) - 9, X(it['x']) + 9, Y(it['y']) + 9))
 
     def pill(it):
-        m, n, col = it['m'], it['n'], it['col']
-        s = _eqs(m, n) if it['lab'] is None else it['lab']
+        col = it['col']
+        s = (_par_eqs(it['a'], it['b'], it['c_']) if it['kind'] == 'par' else _eqs(it['m'], it['n'])) if it['lab'] is None else it['lab']
         if not s: return ''
         fs = 17
         body = SVM(s, fs) if re.search('[a-z=]', s) else _html.escape(s.replace('-', '−'))
         w = fs * .56 * len(_plain(body)) + 20; h = fs + 12
-        xa, xb = seg_ends(m, n)
+        xa, xb = par_ends(it) if it['kind'] == 'par' else seg_ends(it['m'], it['n'])
         cands = [it['at']] if it['at'] is not None else [xa + (xb - xa) * t for t in (.78, .66, .5, .34, .22, .88, .12)]
         best = None
         for i_, cx_ in enumerate(cands):
-            cx, cy = X(cx_), Y(m * cx_ + n)
+            cx, cy = X(cx_), Y(fy(it, cx_))
             cx = min(max(cx, L + w / 2 + 2), W - R - w / 2 + 14); cy = min(max(cy, T + h / 2 - 8), H - B - h / 2 + 4)
             bx = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
             sc_ = 60 * sum(hit(bx, q_, 3) for q_ in TAKEN) + 30 * crosses(bx, it, 4) + 6 * ((bx[1] < ay < bx[3]) + (bx[0] < ax < bx[2])) + i_
@@ -222,6 +263,11 @@ def GX(xr, yr, items=(), W=480, H=None, xs=1, ys=1, xt=None, yt=None, eq=False, 
                 pieces.append((f'<circle cx="{X(0):.1f}" cy="{Y(n):.1f}" r="9" fill="none" stroke="{col}" stroke-width="3"/>', 'fade', True))
             es = _eqs(m, n)
             add(k, pieces, it['t'] or f'הישר ${es}$', it['c'] or _line_cap(m, n), col, 'ln', it['z'])
+        elif kd == 'par':
+            pieces = [(f'<path d="{par_path(it)}" fill="none" stroke="{col}" stroke-width="{it["w"]}" stroke-linecap="round" pathLength="1"/>', 'draw', False)]
+            pl = pill(it)
+            if pl: pieces.append((pl, 'fade', False, it['lk']))
+            add(k, pieces, it['t'] or f'הפרבולה ${_par_eqs(it["a"], it["b"], it["c_"])}$', it['c'] or _parcap(it['a'], it['b'], it['c_']), col, 'ln', it['z'])
         elif kd == 'stair':
             xa, ya, xb, yb = it['x1'], it['y1'], it['x2'], it['y2']
             up = yb > ya
@@ -289,10 +335,10 @@ def GX(xr, yr, items=(), W=480, H=None, xs=1, ys=1, xt=None, yt=None, eq=False, 
     if extra: parts.append(extra)
     leg = ''
     if legend:
-        ls = [it for it in LINES if it['leg'] and it['lab'] is None and it['note']]
+        ls = [it for it in items if it['kind'] in ('line', 'par') and it['leg'] and it['lab'] is None and it['note']]
         if ls:
             leg = '<div class="gx-leg">' + ''.join(
-                f'<span class="lg1{" st an-fade" if it["lk"] else ""}"{(" data-n=" + chr(34) + str(it["lk"] * 10) + chr(34)) if it["lk"] else ""}><i class="sw" style="background:{it["col"]}"></i>{TX("$" + _eqs(it["m"], it["n"]) + "$")}'
+                f'<span class="lg1{" st an-fade" if it["lk"] else ""}"{(" data-n=" + chr(34) + str(it["lk"] * 10) + chr(34)) if it["lk"] else ""}><i class="sw" style="background:{it["col"]}"></i>{TX("$" + (_par_eqs(it["a"], it["b"], it["c_"]) if it["kind"] == "par" else _eqs(it["m"], it["n"])) + "$")}'
                 + f'<em>{TX(it["note"])}</em></span>' for it in ls) + '</div>'
     sc = dict(x0=x0, x1=x1, y0=y0, y1=y1, L=L, T=T, sx=round(sx, 4), sy=round(sy, 4), W=W, H=H)
     svg = (f'<svg class="gx diag" dir="ltr" viewBox="0 0 {W} {H}" role="img" data-s="{_html.escape(_json.dumps(sc), quote=True)}">{"".join(parts)}</svg>')
@@ -414,7 +460,7 @@ def LAB(qid, xr, yr, missions, m=1, n=0, mr=(-3, 3), nr=(-4, 5), mstep=.5, nstep
 
 
 # ---------------------------------------------------------------- one line per plane: which equation is it?
-def GMATCH(aid, task, cards, cols=4):
+def GMATCH(aid, task, cards, cols=4, hint='בדקו שוב את שני הדברים: הישר עולה או יורד? ואיפה הוא חותך את ציר $y$?'):
     """cards: (plane html, [options], index of the right one, why). The sorter engine: one right option per card."""
     if MODE == 'pdf':
         return '<div class="row eq2 g4">' + ''.join(f'<div>{pl}<p><b>{TX(opts[a])}</b>. {TX(why)}</p></div>' for pl, opts, a, why in cards) + '</div>'
@@ -422,7 +468,7 @@ def GMATCH(aid, task, cards, cols=4):
     cs = ''
     for i, (pl, opts, a, why) in enumerate(cards):
         bs = ''.join(f'<button class="so" data-i="{j}">{TX(o)}</button>' for j, o in enumerate(opts))
-        cs += f'<div class="srow gm-card" data-a="{a}" data-h="{_html.escape(TX("בדקו שוב את שני הדברים: הישר עולה או יורד? ואיפה הוא חותך את ציר $y$?"), quote=True)}" data-w="{_html.escape(TX(why), quote=True)}"><b class="gm-n">{i + 1}</b>{pl}<div class="gm-o">{bs}</div></div>'
+        cs += f'<div class="srow gm-card" data-a="{a}" data-h="{_html.escape(TX(hint), quote=True)}" data-w="{_html.escape(TX(why), quote=True)}"><b class="gm-n">{i + 1}</b>{pl}<div class="gm-o">{bs}</div></div>'
     return (f'<div class="act sorter gmatch" id="{aid}"><div class="gm-grid" style="grid-template-columns:repeat({cols},minmax(0,1fr))">{cs}</div>'
             f'<div class="gm-foot"><div class="fbbar">{TX(task)}</div><div class="actbar">{RST}<span class="score">0 / {len(cards)}</span></div></div></div>')
 
@@ -458,3 +504,95 @@ def GWORK(sid, tag, title, stem, steps, plane, tip=None, size='sm', gw=None, aft
         return
     col = f'<div class="card qstem">{stem_html}</div>' + WROWS([(i + 1, x[1], x[0]) + tuple(x[2:3]) for i, x in enumerate(steps)], size) + (BAND('tip', tip, len(steps) + 1) if tip else '') + after
     S(sid, title, title, GSIDE(plane, col, gw), kick=KICK(tag), cls='qslide')
+
+
+# ---------------------------------------------------------------- the line on Shay's board
+def LCHK(line_, m, n, xs=(0, 1)):
+    """A worked line of a line's equation (y - 2 = 4x - 12): it must hold at every point of the final line y = mx + n."""
+    for x in xs:
+        eq_check(line_, {'x': float(x), 'y': m * x + n}); NCHK[0] += 1
+    return '~' + line_
+
+
+def LMAP(m, n, notes=('התבנית, במילים', 'ומתחת: המספרים'), n0=0, ns=None):
+    """y = m·x + n: the template in words (שיפוע, חותך), the numbers under it."""
+    c, rows = line_rows(m, n)
+    return TMAP(c, rows, list(notes), None, 1, n0, None, ns=ns)
+
+
+def PSMAP(x1, y1, m, mf, nf, notes=('הנוסחה, נקודה ושיפוע', 'מציבים את המספרים מהשאלה'), n0=0, ns=None, k='g'):
+    """y - y₁ = m·(x - x₁), a label under every letter, the numbers of the question under them. The numbers row is checked at
+    the point and on the final line y = mf·x + nf."""
+    c, rows, lab = ps_rows(x1, y1, m, k)
+    line_ = ' '.join(rows[1])
+    for x, y in ((x1, y1), (x1 + 1, mf * (x1 + 1) + nf), (x1 + 3, mf * (x1 + 3) + nf)):
+        eq_check(line_, {'x': float(x), 'y': float(y)}); NCHK[0] += 1
+    return TMAP(c, rows, list(notes), lab, 0, n0, None, ns=ns)
+
+
+def SMAP(p1, p2, frac, res, notes=('הנוסחה של השיפוע', 'מציבים: נקודה 2 בכתום, נקודה 1 בירוק'), n0=0, ns=None):
+    """m = (y₂ - y₁)/(x₂ - x₁), then the numbers of the two points, the differences and the slope; checked as a chain."""
+    c, rows, ar = slope_rows(p1, p2, frac, res)
+    chain(' '.join(x for x in rows[1][2:] if x)); NCHK[0] += 1
+    return TMAP(c, rows, list(notes), None, 1, n0, None, ar, ns)
+
+
+def LBOARD(sid, tag, title, stem, blocks, tip=None, kick=None, side=''):
+    """A worked example on Shay's board: the full question on top; then the blocks in order, one row or line per click:
+    ('map', builder(n0), number of rows) or ('lines', [(math, note), ...]). Lines are pre-checked (CHK, LCHK, TAIL: '~'),
+    or checked here as a numeric chain. side: html in a column beside the board (a plane)."""
+    stem_html = ''.join(f'<p>{TX(x)}</p>' for x in stem)
+    for blk in blocks:
+        if blk[0] == 'lines':
+            for m, _ in blk[1]:
+                if m and not m.startswith('~'): chain(m); NCHK[0] += 1
+    if MODE == 'pdf':
+        h = f'<div class="qstem">{stem_html}</div>'
+        b = 1
+        for blk in blocks:
+            if blk[0] == 'map': h += blk[1](0)
+            else:
+                h += f'<ol class="steps" start="{b}">' + ''.join(f'<li>{TX(note)} {_MI(m.lstrip("~")) if m.strip("~") else ""}</li>' for m, note in blk[1]) + '</ol>'
+                b += len(blk[1])
+        S(sid, title, title, h + (BAND('tip', tip) if tip else '') + side)
+        return
+    k, b, h = 1, 1, ''
+    last = max(i for i, x in enumerate(blocks) if x[0] == 'lines') if any(x[0] == 'lines' for x in blocks) else -1
+    for j, blk in enumerate(blocks):
+        if blk[0] == 'map':
+            h += f'<div class="bdm">{blk[1](k)}</div>'; k += blk[2]
+            continue
+        rows = blk[1]; n = len(rows)
+        cols = 1 if n == 1 else 2 if (n <= 4 or side) else 3
+        items = ''.join(ST(k + i, f'<div class="wn"><b>{b + i}</b><span>{TX(note)}</span></div>{_EQ(m.lstrip("~")) if m.strip("~") else ""}',
+                           cls='wkr' + (' fin' if j == last and i == n - 1 else '')) for i, (m, note) in enumerate(rows))
+        st = f' style="grid-template-rows:repeat({-(-n // cols)},auto)"' if cols > 1 else ''
+        h += f'<div class="wk bdl{f" c{cols}" if cols > 1 else ""}"{st}>{items}</div>'
+        k += n; b += n
+    if tip: h += BAND('tip', tip, k)
+    body = f'<div class="bd"><div class="card qstem bdq">{stem_html}</div>{h}</div>'
+    if side: body = f'<div class="row g55 fw"><div>{body}</div><div class="col">{side}</div></div>'
+    S(sid, title, title, body, kick=kick or KICK(tag), cls='qslide')
+
+
+def SORTERP(aid, title, h, task, options, rows, side):
+    """A sorter beside a picture (a plane): every row gets one of the options."""
+    if MODE == 'pdf':
+        t = ''.join(f'<tr><td>{TX(a)}</td><td><b>{TX(options[b])}</b></td><td>{TX(c)}</td></tr>' for a, b, c in rows)
+        S(aid, title, h, f'<div class="row eq2"><div>{side}</div><div><p>{TX(task)}</p><table class="tbl2"><tr><th>השורה</th><th>תשובה</th><th>נימוק</th></tr>{t}</table></div></div>')
+        return
+    MAN.append(dict(kind='sorter', id=aid + '-w', rows=[_html.unescape(re.sub('<[^>]+>', '', TX(options[b]))) for _, b, _ in rows]))
+    NACT[0] += 1
+    r = ''
+    for a, b, c in rows:
+        bs = ''.join(f'<button class="so" data-i="{i}">{TX(o)}</button>' for i, o in enumerate(options))
+        r += f'<tr class="srow" data-a="{b}" data-w="{_html.escape(TX(c), quote=True)}"><td>{TX(a)}</td><td>{bs}</td></tr>'
+    act = (f'<div class="act sorter" id="{aid}-w"><div class="tasktxt"><b>המשימה:</b> {TX(task)}</div><table class="stbl">{r}</table>'
+           f'<div class="fbbar">בחרו תשובה בכל שורה.</div><div class="actbar">{RST}<span class="score">0 / {len(rows)}</span></div></div>')
+    S(aid, title, h, f'<div class="row g55"><div class="col">{side}</div><div>{act}</div></div>', kick=KICK('פעילות'))
+
+
+G.update({
+ 'chotech': dict(h='חותך', en='y-intercept', p='המספר $n$ במשוואת הישר: שם הישר חותך את ציר $y$.', f='בישר $y = mx + n$ הישר חותך את ציר $y$ בנקודה $(0, n)$.', ex='$y = 2x - 3$ חותך את ציר $y$ ב-$(0, -3)$.', tr='$n$ נקרא עם הסימן שלו.'),
+ 'point': dict(h='נקודה במערכת צירים', en='Point', p='זוג מספרים $(x, y)$: קודם $x$, ואחר כך $y$.', f='הנקודה $(x, y)$ נמצאת $x$ צעדים ימינה (או שמאלה, אם $x$ שלילי) ו-$y$ צעדים למעלה (או למטה).', ex='$(3, 1)$: 3 ימינה, 1 למעלה.', tr='על ציר $x$: $y = 0$. על ציר $y$: $x = 0$.'),
+})

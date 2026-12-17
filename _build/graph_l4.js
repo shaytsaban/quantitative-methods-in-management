@@ -111,7 +111,7 @@ $$('.glab').forEach(b=>{const C=JSON.parse(b.dataset.cfg),svg=$('svg.gx',b),s=sc
 /* ---------- TABLINE: every right value of the table puts its point on the plane; the last one draws the line ---------- */
 $$('.gtab').forEach(b=>{const svg=$('svg.gx',b),tab=$('table',b),rows=$$('tr',tab).filter(r=>r.querySelector('input.ex')),tl=$$('.tl',svg);let was=false;
  const sync=()=>{rows.forEach((r,i)=>{const ok=$$('input.ex',r).every(x=>x.classList.contains('good'));$$('.tp[data-i="'+i+'"]',svg).forEach(g=>g.classList.toggle('on',ok));});
-  const all=b.classList.contains('solved');if(all!==was){was=all;tl.forEach(g=>{g.classList.toggle('on',all);const l=$('line',g);if(all&&l&&l.animate)l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:900,easing:'ease-out'});});}};
+  const all=b.classList.contains('solved');if(all!==was){was=all;tl.forEach(g=>{g.classList.toggle('on',all);const l=$('line,path',g);if(all&&l&&l.animate)l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:900,easing:'ease-out'});});}};
  const mo=new MutationObserver(sync);mo.observe(b,{attributes:true,attributeFilter:['class']});mo.observe(tab,{subtree:true,attributes:true,attributeFilter:['class']});
  sync();});
 /* Enter in a box, or leaving it, checks at once: the point appears while the student is still in the table */
@@ -128,7 +128,7 @@ const box=$('.gxo-svg',ov),cap=$('.gxo-cap',ov),kk=$('.gxo-k',ov),list=$('.gxo-l
 const START='כך מתחילים: מערכת הצירים. לחצו ״הבא״, והגרף ייבנה שלב אחר שלב.';
 function render(){const n=steps.length,full=k>n;
  steps.forEach((grp,i)=>{const on=i<k,curS=!full&&i===k-1;grp.els.forEach(e=>{e.classList.toggle('gz-on',on);e.classList.toggle('gz-cur',curS);e.classList.toggle('gz-old',on&&!curS&&!full);
-   const l=e.querySelector('line[pathLength]');if(l){l.style.strokeDashoffset=on?'0':'1';if(on&&curS&&k===last+1&&l.animate)l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1000,easing:'ease-out'});}});
+   const l=e.querySelector('line[pathLength],path[pathLength]');if(l){l.style.strokeDashoffset=on?'0':'1';if(on&&curS&&k===last+1&&l.animate)l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1000,easing:'ease-out'});}});
   grp.li.classList.toggle('cur',curS);grp.li.classList.toggle('done',on&&!curS);});
  last=k;
  cap.innerHTML=k===0?START:full?('<b>התמונה המלאה.</b> '+sum):('<b style="color:'+steps[k-1].col+'">'+steps[k-1].t+':</b> '+steps[k-1].c);
@@ -155,5 +155,6 @@ addEventListener('keydown',e=>{if(!ov.classList.contains('open'))return;e.stopIm
  if(e.key==='ArrowLeft'||e.key===' '||e.key==='Enter'||e.key==='PageDown'){e.preventDefault();next();}
  else if(e.key==='ArrowRight'||e.key==='PageUp'||e.key==='Backspace'){e.preventDefault();prev();}
  else if(e.key==='Escape'){e.preventDefault();close();}},true);
+window.__gx4={$,$$,E,M,V,P,scale,live,inside,txt,dot,line,say,nf,NAVY,CORAL,RED,GREY,GREEN};
 window.__gzoom={open,next,prev,close,state:()=>({k,n:steps.length,open:ov.classList.contains('open')})};
 })();

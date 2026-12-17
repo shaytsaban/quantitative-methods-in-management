@@ -43,7 +43,17 @@ async function runTry2(b,m){const ins=[...b.querySelectorAll('input.ex')],fb=b.q
  b.querySelector('.solb').click();const pop=document.getElementById('moreov');const nx=pop.querySelector('.nxs');for(let k=1;k<ns;k++)nx.click();if(pop.querySelectorAll('.tstep.show').length!==ns)bad.push({why:'popup stages'});pop.classList.remove('open');
  ins.forEach(i=>{i.value=m.a[i.dataset.v];});chk.click();if(stateOf(b,fb)!=='ok')bad.push({why:'final answer'});
  A(b.id,'try2',!bad.length,{cases:m.cases.length,bad});}
-async function runTry(b){const m=byId[b.id];if(m&&m.kind==='try2')return runTry2(b,m);if(!m){A(b.id,'try',false,{why:'no manifest entry'});return;}const i=b.querySelector('input.ex'),fb=b.querySelector('.fbbar'),chk=b.querySelector('.chk');const bad=[];
+async function runTryR(b,m){const ins=[...b.querySelectorAll('input.ex')],fb=b.querySelector('.fbbar'),chk=b.querySelector('.chk');const bad=[];
+ if(ins.map(i=>i.dataset.a).join()!==m.a.join())bad.push({why:'data-a differs'});
+ m.cases.forEach(([vals,exp,what],k)=>{ins.forEach((i,j)=>{i.value=vals[j];i.dispatchEvent(new Event('input',{bubbles:true}));});
+  if(k%2)ins[1].dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));else chk.click();const got=stateOf(b,fb);const [st,needle]=exp.split('|');
+  if(got!==st||(needle&&!plain(fb).includes(needle)))bad.push({vals,exp,got,what,fb:plain(fb).slice(0,80)});});
+ const nh=b.querySelectorAll('.hints>div').length;if(nh!==m.nhints)bad.push({why:'hints'});if(nh){b.querySelector('.hintb').click();if(!plain(fb).includes('רמז 1'))bad.push({why:'hint not shown'});}
+ const ns=b.querySelectorAll('.tsol .tstep').length;if(ns!==m.nsteps||!ns)bad.push({why:'steps',ns});
+ b.querySelector('.solb').click();const pop=document.getElementById('moreov');const nx=pop.querySelector('.nxs');for(let k=1;k<ns;k++)nx.click();if(pop.querySelectorAll('.tstep.show').length!==ns)bad.push({why:'popup stages'});{const r=pop.querySelector('.more-box').getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)bad.push({why:'popup outside the screen'});}pop.classList.remove('open');
+ ins.forEach((i,j)=>{i.value=m.a[j];});chk.click();if(stateOf(b,fb)!=='ok')bad.push({why:'final answer'});
+ A(b.id,'tryr',!bad.length,{cases:m.cases.length,bad});}
+async function runTry(b){const m=byId[b.id];if(m&&m.kind==='try2')return runTry2(b,m);if(m&&m.kind==='tryr')return runTryR(b,m);if(!m){A(b.id,'try',false,{why:'no manifest entry'});return;}const i=b.querySelector('input.ex'),fb=b.querySelector('.fbbar'),chk=b.querySelector('.chk');const bad=[];
  if(b.dataset.a!==m.a)bad.push({why:'data-a differs',dom:b.dataset.a,man:m.a});
  m.cases.forEach(([v,exp,what],k)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));if(k%2)i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));else chk.click();let got=stateOf(b,fb);
   if(exp.startsWith('trap:')){if(got!=='no'||!plain(fb).includes(exp.slice(5).replace(/\s+/g,' ').trim()))bad.push({v,exp,got,fb:plain(fb).slice(0,60),what});}
@@ -108,6 +118,19 @@ async function solve(s){
    st=b.__gx.state();if(!st.ok)bad.push({why:'mission not recognised',k,st});if(!b.querySelector('.gfb').classList.contains('good'))bad.push({why:'no praise',k});if(st.lines<1)bad.push({why:'no line drawn',k});measure(s,D.cur(),'lab-'+k);b.__gx.next();});
   if(!b.classList.contains('solved'))bad.push({why:'not solved at the end'});
   b.querySelector('.gbar .rst').click();const st=b.__gx.state();if(st.k!==0||st.m!==m.m||st.n!==m.n||b.classList.contains('solved'))bad.push({why:'reset',st});A(b.id,'glab',!bad.length,{n:m.missions.length,bad});}
+ // ---- meeting 5 on: points found by clicking, and the parabola lab (graph_l5.js)
+ for(const b of s.querySelectorAll('.gpick')){const m=byId[b.id],svg=b.querySelector('svg.gx'),fb=b.querySelector('.gfb');const bad=[];if(!m||!b.__gx){A(b.id,'gpick',false,{why:'manifest'});continue;}
+  b.querySelector('.gbar .rst').click();clickAt(svg,m.bad[0],m.bad[1]);if(!fb.classList.contains('wrong')||b.__gx.state().found)bad.push({why:'wrong point accepted'});measure(s,D.cur(),'pick-wrong');
+  const T=m.tasks.slice().reverse();T.forEach(([x,y],k)=>{clickAt(svg,x,y);if(b.__gx.state().found!==k+1||!fb.classList.contains('good'))bad.push({why:'right point rejected',x,y,fb:plain(fb).slice(0,60)});if(k<T.length-1){clickAt(svg,x,y);if(b.__gx.state().found!==k+1)bad.push({why:'same point twice'});}});
+  const st=b.__gx.state();if(!st.solved||st.curve!==m.curve)bad.push({why:'not solved',st});measure(s,D.cur(),'pick-done');
+  b.querySelector('.gbar .rst').click();if(b.__gx.state().found||b.classList.contains('solved')||b.__gx.state().curve)bad.push({why:'reset'});
+  m.tasks.forEach(()=>b.querySelector('.gbar .shw').click());if(!b.__gx.state().solved)bad.push({why:'show'});A(b.id,'gpick',!bad.length,{n:m.tasks.length,bad});}
+ for(const b of s.querySelectorAll('.gpar')){const m=byId[b.id];const bad=[];if(!m||!b.__gx){A(b.id,'gpar',false,{why:'manifest'});continue;}
+  const press=(key,d)=>{const x=b.querySelector('.lb[data-k="'+key+'"][data-d="'+d+'"]');if(x.disabled){bad.push({why:'button disabled',key,d});return;}x.click();};
+  m.missions.forEach((t,k)=>{let st=b.__gx.state();if(st.k!==k||st.ok)bad.push({why:'mission start',k,st});
+   for(const [key,i] of [['a',0],['c',1]]){let guard=0;while(Math.abs(b.__gx.state()[key]-t.ex[i])>1e-9&&guard++<60)press(key,t.ex[i]>b.__gx.state()[key]?1:-1);}
+   st=b.__gx.state();if(!st.ok||!b.querySelector('.gfb').classList.contains('good'))bad.push({why:'mission not recognised',k,st});if(!st.drawn)bad.push({why:'nothing drawn',k});measure(s,D.cur(),'par-'+k);b.__gx.next();});
+  if(!b.classList.contains('solved'))bad.push({why:'not solved at the end'});b.querySelector('.gbar .rst').click();const st=b.__gx.state();if(st.k||st.a!==m.a||st.c!==m.c)bad.push({why:'reset',st});A(b.id,'gpar',!bad.length,{n:m.missions.length,bad});}
  for(const w of s.querySelectorAll('.gxw.zoomable')){const bad=[],Z=window.__gzoom,ov=document.getElementById('gxov');w.querySelector('.gxz').click();let st=Z.state();if(!st.open||st.n<1){R.gz.push({id:s.id,ok:false,why:'does not open'});continue;}
   const cap=ov.querySelector('.gxo-cap'),lis=[...ov.querySelectorAll('.gxo-li')];if(lis.length!==st.n)bad.push({why:'list length'});
   if(ov.querySelectorAll('.gxo-svg .gz-on').length)bad.push({why:'step 0 shows objects'});
@@ -197,7 +220,21 @@ def cases_xy(m):
     return cs
 
 
+def cases_r(m):
+    """Two solutions, in any order: what must be accepted, and what each common mistake is told."""
+    p, q = m['a']; vp, vq = ev(p), ev(q)
+    other = f'({p})+({q})+97'
+    cs = [((p, q), 'ok', 'the answer'), ((q, p), 'ok', 'the other order'), ((f'x={p}', f'x = {q}'), 'ok', 'written as x = value'), ((f'x1={p}', f'x₂={q}'), 'ok', 'written as x1 = value'),
+          (('', ''), 'empty', 'both empty'), ((p, ''), 'half|חסר', 'one missing'), (('', q), 'half|חסר', 'one missing'), ((p, p), 'half|פעמיים', 'the same solution twice'),
+          ((p, other), 'no|השני עדיין לא', 'one right, one wrong'), ((other, f'{other}+1'), 'no', 'both wrong'), (('(', q), 'bad', 'unreadable'), ((f'({p})+0', q), 'half|כתרגיל', 'still an exercise')]
+    if abs(vp + vq) > 1e-9 and all(abs(-v - w) > 1e-9 for v in (vp, vq) for w in (vp, vq)): cs.append(((f'-({p})', f'-({q})'), 'no|הסימנים הפוכים', 'opposite signs'))
+    d = m.get('two_a')
+    if d and abs(d) != 1 and all(abs(v * d - w) > 1e-9 for v in (vp, vq) for w in (vp, vq)): cs.append(((repr(vp * d), repr(vq * d)), 'no|נשאר לחלק', 'not divided by 2a'))
+    return cs
+
+
 for m in MANI:
+    if m['kind'] == 'tryr': m['cases'] = cases_r(m)
     if m['kind'] == 'try': m['cases'] = cases(m)
     if m['kind'] == 'try2': m['cases'] = cases_xy(m)
 src = open(SRC, encoding='utf8').read()

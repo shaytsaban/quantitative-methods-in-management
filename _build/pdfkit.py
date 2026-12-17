@@ -73,3 +73,10 @@ TMAP_CSS = '''
 .tmap .frac{font-size:.92em}
 .row .tmap .tnote{display:none}
 '''
+
+# the square root of qlib ({r|...}) and the joint subscript of the two solutions (meeting 5 on)
+ROOT_CSS = '''
+.rt{display:inline-flex;align-items:stretch;white-space:nowrap}.rt .rs{flex:none;width:.5em;align-self:stretch;overflow:visible;margin-left:.06em}
+.rt .rb{align-self:baseline;border-top:.075em solid currentColor;padding:.06em .12em 0 .1em}
+.s12{font-size:.64em;line-height:0;vertical-align:-.3em;padding-right:.1em}.eq.tqe{text-align:center;font-size:13.4pt}
+'''

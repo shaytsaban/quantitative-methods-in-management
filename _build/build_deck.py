@@ -51,17 +51,21 @@ fonts, base, tail = R('shell/fonts.css'), R('shell/base.css'), R('shell/tail.htm
 _used = set(re.findall(r'data-t="(\w+)"', slides_html))
 assert _used <= set(G), _used - set(G)
 gj = json.dumps({k: {f: (TX(v) if f != 'en' else v) for f, v in g.items()} for k, g in G.items()}, ensure_ascii=False)
-js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('act.js') + (('\n' + R('act_l2.js')) if LESSON >= 2 else '') + (('\n' + R('gzoom_l3.js') + '\n' + R('fit_l3.js')) if LESSON == 3 else ('\n' + R('graph_l4.js') + '\n' + R('fit_l3.js')) if LESSON >= 4 else '')
+ACT = R('act.js')
+if LESSON >= 5:   # exercises with two solutions: act_l5.js goes in front of the two-unknowns check (act.js itself is frozen)
+    _a = '  if(multi){const rs='
+    assert ACT.count(_a) == 1; ACT = ACT.replace(_a, R('act_l5.js') + _a)
+js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + ACT + (('\n' + R('act_l2.js')) if LESSON >= 2 else '') + (('\n' + R('gzoom_l3.js') + '\n' + R('fit_l3.js')) if LESSON == 3 else ('\n' + R('graph_l4.js') + (('\n' + R('graph_l5.js')) if LESSON >= 5 else '') + '\n' + R('fit_l3.js')) if LESSON >= 4 else '')
 title = f'{COURSE} | מפגש {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
-        + fonts + base + R('deck.css') + (R('deck_l2.css') if LESSON >= 2 else '') + (R('deck_l3.css') if LESSON >= 3 else '') + (R('deck_l4.css') if LESSON >= 4 else '') + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
+        + fonts + base + R('deck.css') + (R('deck_l2.css') if LESSON >= 2 else '') + (R('deck_l3.css') if LESSON >= 3 else '') + (R('deck_l4.css') if LESSON >= 4 else '') + (R('deck_l5.css') if LESSON >= 5 else '') + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
         + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n')
 for bad in ('—', '־', '–', '…'):
     assert bad not in html.replace(fonts, ''), 'forbidden character ' + bad
 out = os.path.join(H, '..', 'lectures', f'lecture-{LESSON}')
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'presentation.html'), 'w', encoding='utf8').write(html)
-css = fonts + base + R('deck.css') + (R('deck_l2.css') if LESSON >= 2 else '') + (R('deck_l3.css') if LESSON >= 3 else '') + (R('deck_l4.css') if LESSON >= 4 else '')
+css = fonts + base + R('deck.css') + (R('deck_l2.css') if LESSON >= 2 else '') + (R('deck_l3.css') if LESSON >= 3 else '') + (R('deck_l4.css') if LESSON >= 4 else '') + (R('deck_l5.css') if LESSON >= 5 else '')
 used = set()
 for m in re.finditer(r'class="([^"]+)"', slides_html + tail + R('deck.js') + R('act.js') + R('act_l2.js')):
     for c in m.group(1).split():

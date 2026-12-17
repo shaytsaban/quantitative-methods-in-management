@@ -28,6 +28,22 @@ def _top_split(body, sep='|'):
     raise ValueError('no top level separator: ' + body)
 
 
+def _unroot(s):
+    """{r|a} -> ((a)^0.5), so the checker reads a square root as a power."""
+    out, i = '', 0
+    while i < len(s):
+        if s.startswith('{r|', i):
+            a, i = _grp(s, i, '{', '}')
+            out += f'(({_unroot(a[2:])})^0.5)'
+        else:
+            out += s[i]; i += 1
+    return out
+
+
+# the radical sign: it stretches to the height of what is under it, and its tip meets the bar (.rb)
+RAD = '<svg class="rs" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 14.5 3.6 12.6 7 23 12 .6" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'
+
+
 def _unfrac(s):
     """{f|a|b} -> ((a)/(b)), recursively, so the checker reads a fraction as a division."""
     out, i = '', 0
@@ -62,6 +78,13 @@ def PM(s):
             a, i = _grp(s, i, '{', '}')
             num, den = _top_split(a[2:])
             out.append(f'<span class="frac"><span>{PM(num)}</span><span>{PM(den)}</span></span>'); prev = True
+        elif c == '{' and s[i + 1:i + 3] == 'r|':
+            a, i = _grp(s, i, '{', '}')
+            out.append(f'<span class="rt">{RAD}<span class="rb">{PM(a[2:])}</span></span>'); prev = True
+        elif s.startswith('₁,₂', i):      # the two solutions together, one subscript (meeting 5 on)
+            out.append('<sub class="s12">1,2</sub>'); i += 3; prev = True
+        elif c == ',' and s[i + 1:i + 2] in tuple('₀₁₂₃'):
+            out.append(','); i += 1
         elif c == '{':
             a, i = _grp(s, i, '{', '}')
             k, body = a.split('|', 1)
@@ -127,6 +150,7 @@ def TX(s):
 def strip(s):
     """Plain syntax without the display markup."""
     s = re.sub(r'@[^;]*', '', s)
+    if '{r|' in s: s = _unroot(s)
     s = _unfrac(s)
     s = re.sub(r'\{\w\|', '', s).replace('}', '').replace('_', '').replace('·', '*').replace('÷', '/').replace('−', '-')
     s = s.replace('<=', '≤').replace('>=', '≥')
@@ -372,3 +396,44 @@ def slope_rows(p1, p2, frac, res):
     r0 = ['m', '=', '{f|{O|y₂} - {G|y₁}|{O|x₂} - {G|x₁}}', '', '', '', '']
     r1 = ['m', '=', f'{{f|{{O|{_pv(yb)}}} - {{G|{_pv(ya)}}}|{{O|{_pv(xb)}}} - {{G|{_pv(xa)}}}}}', '=', frac] + (['=', res] if res else ['', ''])
     return cols, [r0, r1], [None, [0, 0, 1, 0, 0, 0, 0]]
+
+
+# ---------------------------------------------------------------- the quadratic equation on the board (meeting 5 on)
+def abc_rows(a, b, c):
+    """ax² + bx + c = 0, and under every letter its number (a purple, b blue, c green). Returns cols, rows for TMAP."""
+    return (['p', '', '', 'b', '', '', 'g', ''],
+            [['a', '·x^2', '+', 'b', '·x', '+', 'c', '= 0'], [_pv(a), '·x^2', '+', _pv(b), '·x', '+', _pv(c), '= 0']])
+
+
+def roots_rows(a, b, c):
+    """The roots formula, x₁,₂ = (-b ± √(b² - 4ac)) / 2a, and the numbers of the question in the same places."""
+    r0 = ['x₁,₂', '=', '{f|-{B|b}_±_{r|{B|b}^2 - 4·{P|a}·{G|c}}|2·{P|a}}']
+    r1 = ['x₁,₂', '=', f'{{f|-{{B|{_pv(b)}}}_±_{{r|{{B|{_pv(b)}}}^2 - 4·{{P|{_pv(a)}}}·{{G|{_pv(c)}}}}}|2·{{P|{_pv(a)}}}}}']
+    return ['', '', ''], [r0, r1], [None, [0, 0, 1]]
+
+
+def vertex_rows(a, b, frac, res):
+    """The x of the vertex, -b / 2a, and the numbers of the question under it."""
+    r0 = ['x', '=', '{f|-{B|b}|2·{P|a}}', '', '', '', '']
+    r1 = ['x', '=', f'{{f|-{{B|{_pv(b)}}}|2·{{P|{_pv(a)}}}}}'] + (['=', frac, '=', res] if frac else ['=', res, '', ''])
+    return [''] * 7, [r0, r1], [None, [0, 0, 1, 0, 0, 0, 0]]
+
+
+def root_line(line, *roots):
+    """A worked line of a quadratic equation, checked and returned with '~' (so the generic check skips it).
+    roots: in the order of the formula (the one with + first). A line with ± must give the first root with + and the
+    second with -; a line x₁ = ... or x₂ = ... must be a true chain that ends at its root; any other line is an equation
+    (or a number chain) that holds at every root."""
+    if line.startswith('~'): return line
+    if '±' in line:
+        sides = line.split('=')[1:]
+        for sg, r in zip('+-', roots if len(roots) > 1 else roots * 2):
+            for x in sides: assert _close(ev(x.replace('±', sg)), r), (line, sg, ev(x.replace('±', sg)), r)
+    elif line[:2] in ('x₁', 'x₂'):
+        t = line.split('=', 1)[1]; chain(t)
+        r = roots[0 if line[1] == '₁' else -1]
+        assert _close(ev(t.split('=')[-1]), r), (line, r)
+    elif re.search('[a-z]', strip(line)):
+        for r in roots: eq_check(line, {'x': float(r)})
+    else: chain(line)
+    return '~' + line

@@ -1,0 +1,35 @@
+/* meeting 5 on: the square root, exercises with two solutions, and the hands-on parabola (graph_l5.js) */
+.rt{display:inline-flex;align-items:stretch;white-space:nowrap}
+.rt .rs{flex:none;width:.5em;align-self:stretch;overflow:visible;margin-left:.06em}
+.rt .rb{align-self:baseline;border-top:.075em solid currentColor;padding:.06em .12em 0 .1em}
+.eq.tqe{font-size:27px;margin:2px 0 8px;text-align:center}
+.try.xr .xin i+*{margin-left:0}
+.gpick .gfb,.gpar .gfb{min-height:112px;margin-top:0;font-size:19.5px}
+.gpick .gp-list{flex-direction:column;gap:6px}
+.gpick .gp-t{opacity:1;font-size:20px;padding:4px 12px 4px 10px}
+.ca{color:#4f33c9}.ca .m{color:inherit}
+.gpar .lab-ctl.ca{border-right-color:#4f33c9;color:var(--ink)}.gpar .lab-ctl.ca output{color:#4f33c9}
+.gpar .lab-ctl .lab-nm{min-width:132px}
+.gpar .abtn.nxm.ghost{background:#fff;color:var(--ink)}
+.gpar .lab-say p{font-size:19.5px;line-height:1.42}
+.g3 .gcard b.ct{margin:0 0 4px}
+.g3 .gcard .eq{margin:4px 0}
+.wkr .eq .rt{font-size:1em}
+.s12{font-size:.64em;line-height:0;vertical-align:-.3em;font-style:normal;font-weight:inherit;padding-right:.1em}
+.xin .xl{white-space:nowrap}.xin .xl i{font-size:1.15em}
+.eq.tqe{margin:0 0 4px}
+/* one column of steps: the note at the right, its calculation at the left */
+.wk.sd .wkr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px}
+.wk.sd .wkr .eq{margin:0;grid-column:2;justify-self:end}
+.wk.sd.sm .wkr .eq{font-size:22.5px}
+.wk.sd.wide .wkr{grid-template-columns:minmax(0,1fr) 560px;padding:7px 18px}
+.wk.sd.wide .wkr .eq{justify-self:start;font-size:28px}.wk.sd.wide .wkr .wn{font-size:20.5px}
+.wk.sd.wide{margin-top:12px}
+/* compact tables of typed answers */
+.cells.tight .ctab{font-size:19.5px}.cells.tight .ctab th{padding:5px 10px}.cells.tight .ctab td{padding:2px 8px}
+.cells.tight .ctab input.ex{width:100px;font-size:19px;padding:2px 6px}
+.cells.tight .fbbar{margin-top:8px;padding-top:7px;padding-bottom:7px}.cells.tight .actbar{margin-top:8px}
+/* air between a definition, a row of cards and what follows */
+.afit>.def+.act,.afit>.card+.act,.afit>.row+.act,.afit>.def+.bdm,.afit>.bdm+.row,.afit>.def+.tbl2,.afit>.def+.st,.afit>.card+.tbl2{margin-top:12px}
+.cells.five .ctab input.ex{width:80px}.cells.five .ctab td,.cells.five .ctab th{padding-left:7px;padding-right:7px}
+.wk.sd.sm .wkr .wn{font-size:18.5px}
